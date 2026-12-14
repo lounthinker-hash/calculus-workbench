@@ -1,0 +1,323 @@
+{
+  "sectionTitle": "§4.2 换元积分法",
+  "goalTag": "核对微分与换元区间",
+  "figureCaption": "Fig. 1: 先找内层微分，按三角幂、根式或二次式的结构选换元，回到原变量后求导验算。",
+  "sources": [
+    {
+      "category": "课本",
+      "ref": "同济《高等数学》第八版上册 §4.2",
+      "note": "按知识点对照教材，用求导检验所得的原函数。"
+    },
+    {
+      "category": "讲义资料",
+      "ref": "§4.2 换元积分法",
+      "note": "先找内层微分，按三角幂、根式或二次式的结构选换元，回到原变量后求导验算。"
+    }
+  ],
+  "graph": {
+    "layers": [
+      {
+        "id": "layer_1",
+        "label": "STAGE I · 识别换元方向",
+        "tone": "slate",
+        "nodes": [
+          {
+            "id": "n1",
+            "title": "找内层及其微分",
+            "formula": "\\mathrm du=\\varphi'(x)\\,\\mathrm dx",
+            "cue": "写出内层导数，核对外面的因子和系数。",
+            "mastery": "new"
+          },
+          {
+            "id": "n2",
+            "title": "选择可逆分支",
+            "formula": "x=\\psi(t),\\quad t=\\psi^{-1}(x)",
+            "cue": "写出代换区间，确认单调、可导且导数非零。",
+            "mastery": "new"
+          }
+        ]
+      },
+      {
+        "id": "layer_2",
+        "label": "STAGE II · 选第一步",
+        "tone": "teal",
+        "nodes": [
+          {
+            "id": "n3",
+            "title": "凑微分",
+            "formula": "\\int f(u)\\,\\mathrm du=F(u)+C",
+            "cue": "内层微分已经配齐，剩余因子能全部写成 u。",
+            "mastery": "new"
+          },
+          {
+            "id": "n4",
+            "title": "三角函数的积分",
+            "formula": "\\cos^2x=(1+\\cos 2x)/2",
+            "cue": "同角看奇偶，异角看能否积化和差。",
+            "mastery": "new"
+          },
+          {
+            "id": "n5",
+            "title": "三角代换去根号",
+            "formula": "x=a\\sin t,\\quad x=a\\tan t,\\quad x=\\pm a\\sec t",
+            "cue": "辨认平方和差，再用角的范围确定根号的符号。",
+            "mastery": "new"
+          },
+          {
+            "id": "n6",
+            "title": "倒代换与配方",
+            "formula": "t=1/x\\quad\\text{或}\\quad u=x-h",
+            "cue": "高次分母看倒数，二次式有一次项先配方。",
+            "mastery": "new"
+          }
+        ]
+      },
+      {
+        "id": "layer_3",
+        "label": "STAGE III · 回代验导",
+        "tone": "plum",
+        "nodes": [
+          {
+            "id": "n7",
+            "title": "按原区间检查答案",
+            "formula": "H'(x)=f(x)",
+            "cue": "换回原变量，补上积分常数，核对定义域和导数。",
+            "mastery": "new"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "from": "n1",
+        "to": "n3",
+        "label": "内层微分配齐",
+        "style": "solid"
+      },
+      {
+        "from": "n1",
+        "to": "n4",
+        "label": "出现三角幂或三角积",
+        "style": "solid"
+      },
+      {
+        "from": "n1",
+        "to": "n2",
+        "label": "仍有根式或高次分母",
+        "style": "dashed"
+      },
+      {
+        "from": "n2",
+        "to": "n5",
+        "label": "平方和差型根式",
+        "style": "solid"
+      },
+      {
+        "from": "n2",
+        "to": "n6",
+        "label": "倒数或平移可化简",
+        "style": "solid"
+      },
+      {
+        "from": "n4",
+        "to": "n3",
+        "label": "留出一个微分因子",
+        "style": "dashed"
+      },
+      {
+        "from": "n6",
+        "to": "n5",
+        "label": "配方后仍需去根号",
+        "style": "dashed"
+      },
+      {
+        "from": "n3",
+        "to": "n7",
+        "label": "查表后回代",
+        "style": "solid"
+      },
+      {
+        "from": "n4",
+        "to": "n7",
+        "label": "逐项积分",
+        "style": "solid"
+      },
+      {
+        "from": "n5",
+        "to": "n7",
+        "label": "按角的范围回代",
+        "style": "solid"
+      },
+      {
+        "from": "n6",
+        "to": "n7",
+        "label": "还原倒数或平移",
+        "style": "solid"
+      }
+    ]
+  },
+  "problems": [
+    {
+      "id": "p1",
+      "label": "上手 #1",
+      "tier": "warmup",
+      "sectionHint": "凑微分",
+      "source": "参考 同济《高等数学》第八版上册 习题 4-2 第 2 题（3）",
+      "statement": "求不定积分 $\\displaystyle\\int\\frac{\\mathrm dx}{1-2x}$。",
+      "hint": "写出 $\\mathrm d(1-2x)$。",
+      "keySteps": "令 $u=1-2x$，则 $\\mathrm dx=-\\tfrac12\\mathrm du$。积分为 $-\\tfrac12\\ln\\lvert1-2x\\rvert+C$，分别在 $x<\\tfrac12$ 和 $x>\\tfrac12$ 上成立。",
+      "status": "todo"
+    },
+    {
+      "id": "p2",
+      "label": "上手 #2",
+      "tier": "warmup",
+      "sectionHint": "三角函数的积分",
+      "source": "参考 同济《高等数学》第八版上册 习题 4-2 第 2 题（26）",
+      "statement": "求不定积分 $\\displaystyle\\int\\sin 2x\\cos 3x\\,\\mathrm dx$。",
+      "hint": "写出 $\\sin A\\cos B$ 的积化和差式。",
+      "keySteps": "$\\sin 2x\\cos 3x=(\\sin 5x-\\sin x)/2$，逐项积分得 $\\tfrac12\\cos x-\\tfrac1{10}\\cos 5x+C$。",
+      "status": "todo"
+    },
+    {
+      "id": "p3",
+      "label": "上手 #3",
+      "tier": "warmup",
+      "sectionHint": "倒代换与配方",
+      "source": "§4.2 · 变式练习",
+      "statement": "填空。$\\displaystyle\\int\\frac{\\mathrm dx}{x^2-4x+13}=\\underline{\\qquad}$。",
+      "hint": "把分母写成一个完全平方与常数之和。",
+      "keySteps": "$x^2-4x+13=(x-2)^2+9$。令 $u=(x-2)/3$，得到 $\\tfrac13\\int\\mathrm du/(1+u^2)=\\tfrac13\\arctan\\!\\frac{x-2}{3}+C$。",
+      "status": "todo"
+    },
+    {
+      "id": "p4",
+      "label": "进阶 #1",
+      "tier": "challenge",
+      "sectionHint": "凑微分 · 复合函数的自变量",
+      "source": "分节练习 · 4.2",
+      "statement": "设可导函数 $f$ 对每个 $x>0$ 都满足 $f'(\\ln x)=2+x^3$。下列哪一项一定成立？\n\nA. $f(0)=3$。  \nB. $f'(0)=2$。  \nC. $f(\\ln 2)-f(0)=2\\ln 2+\\frac73$。  \nD. $\\frac{\\mathrm d}{\\mathrm dx}f(\\ln x)=2+x^3$。",
+      "hint": "令 $s=\\ln x$，先把给定关系改写为 $f'(s)$ 的表达式。",
+      "keySteps": "$f'(s)=2+e^{3s}$，故 $f(s)=2s+\\tfrac13 e^{3s}+C$。两点相减使常数抵消，得到 $2\\ln 2+\\tfrac73$，选 C。复合函数求导时还需乘 $1/x$。",
+      "status": "todo"
+    },
+    {
+      "id": "p5",
+      "label": "进阶 #2",
+      "tier": "challenge",
+      "sectionHint": "凑微分 · 根式辨形",
+      "source": "方法参照 KIRA 强化篇第四章【例3.7】（1）",
+      "statement": "求不定积分 $\\displaystyle\\int\\frac{x}{x+\\sqrt{x^2+4}}\\,\\mathrm dx$。",
+      "hint": "计算分母与 $\\sqrt{x^2+4}-x$ 的乘积。",
+      "keySteps": "两式相乘为 $4$，被积函数等于 $\\tfrac14(x\\sqrt{x^2+4}-x^2)$。用 $\\mathrm d(x^2+4)=2x\\,\\mathrm dx$，得 $\\dfrac{(x^2+4)^{3/2}-x^3}{12}+C$，对所有实数 $x$ 成立。",
+      "status": "todo"
+    },
+    {
+      "id": "p6",
+      "label": "进阶 #3",
+      "tier": "challenge",
+      "sectionHint": "凑微分 · 多层复合",
+      "source": "方法参照 KIRA 基础篇第四章【例2.1】（3）",
+      "statement": "求不定积分 $\\displaystyle\\int\\frac{(\\arctan\\sqrt{x})^2}{(1+x)\\sqrt{x}}\\,\\mathrm dx$。",
+      "hint": "求 $\\arctan\\sqrt{x}$ 的导数。",
+      "keySteps": "在 $x>0$ 上，令 $u=\\arctan\\sqrt{x}$，则 $\\mathrm du=\\mathrm dx/[2(1+x)\\sqrt{x}]$。原式等于 $2\\int u^2\\,\\mathrm du=\\tfrac23(\\arctan\\sqrt{x})^3+C$。",
+      "status": "todo"
+    },
+    {
+      "id": "p7",
+      "label": "进阶 #4",
+      "tier": "challenge",
+      "sectionHint": "倒代换与配方 · 三角代换去根号",
+      "source": "改编自 同济《高等数学》第八版上册 例 21",
+      "statement": "求不定积分 $\\displaystyle\\int\\sqrt{8+4x-4x^2}\\,\\mathrm dx$。",
+      "hint": "给根号内的二次式配方。",
+      "keySteps": "根号内为 $9-(2x-1)^2$。令 $u=2x-1$，则积分为 $\\tfrac12\\int\\sqrt{9-u^2}\\,\\mathrm du$。取 $u=3\\sin t$、$-\\pi/2<t<\\pi/2$，得到 $\\tfrac92\\int\\cos^2t\\,\\mathrm dt$。回代得 $\\dfrac{2x-1}{4}\\sqrt{8+4x-4x^2}+\\dfrac94\\arcsin\\!\\frac{2x-1}{3}+C$，在 $-1<x<2$ 上验导，端点可连续延拓。",
+      "status": "todo"
+    },
+    {
+      "id": "p8",
+      "label": "拓展 #1",
+      "tier": "extra",
+      "sectionHint": "倒代换与配方 · 三角代换去根号",
+      "source": "改编自 同济《高等数学》第八版上册 习题 4-2 第 2 题 (36)(37)(40)",
+      "statement": "单选。在使被积函数连续且代换单调可导的开区间上，判断下列关于可行代换的说法：\n\nⅠ. 求 $\\displaystyle\\int\\frac{x^2\\,\\mathrm{d}x}{\\sqrt{a^2-x^2}}\\ (a>0)$ 时，在 $(-a,a)$ 上令 $x=a\\sin t\\ (-\\frac{\\pi}{2}<t<\\frac{\\pi}{2})$ 与令 $x=a\\cos t\\ (0<t<\\pi)$ 均可消去根号求出原函数；\n\nⅡ. 在 $x>1$ 上求 $\\displaystyle\\int\\frac{\\mathrm{d}x}{x\\sqrt{x^2-1}}$ 时，令 $x=\\sec t\\ (0<t<\\frac{\\pi}{2})$ 与令 $x=\\frac{1}{t}\\ (0<t<1)$ 均可直接积出；\n\nⅢ. 在 $x>0$ 上求 $\\displaystyle\\int\\frac{\\mathrm{d}x}{1+\\sqrt{2x}}$ 时，只能令 $u=\\sqrt{2x}$，若令 $u=\\sqrt{x}$ 则无法化为有理函数积分。\n\n正确的组合是：\n\nA. 仅Ⅰ　　B. 仅Ⅰ、Ⅱ　　C. 仅Ⅱ、Ⅲ　　D. Ⅰ、Ⅱ、Ⅲ",
+      "hint": "逐条将 $x$ 与 $\\mathrm{d}x$ 代入被积式，检查根号是否消除、所得新积分是否为基本或有理式积分。",
+      "keySteps": "选 B。\n\n- Ⅰ 正确：在 $(-a,a)$ 上令 $x=a\\sin t$（$\\cos t>0$）化为 $a^2\\int\\sin^2 t\\,\\mathrm{d}t$；令 $x=a\\cos t$（$0<t<\\pi$，严格单调，$\\sin t>0$，$\\mathrm{d}x=-a\\sin t\\,\\mathrm{d}t$）化为 $-a^2\\int\\cos^2 t\\,\\mathrm{d}t$，回代后因 $\\arcsin\\frac{x}{a}+\\arccos\\frac{x}{a}=\\frac{\\pi}{2}$ 给出同一族原函数。\n- Ⅱ 正确：在 $x>1$ 上令 $x=\\sec t$ 得 $\\int\\mathrm{d}t=\\arccos\\frac{1}{x}+C$；倒代换 $x=\\frac{1}{t}$（$\\mathrm{d}x=-\\frac{\\mathrm{d}t}{t^2}$）化为 $-\\int\\frac{\\mathrm{d}t}{\\sqrt{1-t^2}}=\\arccos t+C=\\arccos\\frac{1}{x}+C$。\n- Ⅲ 错误：令 $u=\\sqrt{x}>0$，则 $x=u^2,\\ \\mathrm{d}x=2u\\,\\mathrm{d}u$，原式化为 $\\int\\frac{2u\\,\\mathrm{d}u}{1+\\sqrt{2}u}$，依然是关于 $u$ 的一次有理函数（仅带常数系数 $\\sqrt{2}$），同样能顺利积出 $\\sqrt{2x}-\\ln(1+\\sqrt{2x})+C$。",
+      "status": "todo"
+    },
+    {
+      "id": "p9",
+      "label": "拓展 #2",
+      "tier": "extra",
+      "sectionHint": "凑微分",
+      "source": "参考 同济《高等数学》第八版上册 习题 4-2 第 2 题 (21)(30)",
+      "statement": "求下列不定积分：\n\n(1) $\\displaystyle\\int\\frac{1+\\ln x}{(x\\ln x)^2}\\,\\mathrm{d}x$；\n\n(2) $\\displaystyle\\int\\frac{\\mathrm{d}x}{\\mathrm{e}^x+\\mathrm{e}^{-x}}$。",
+      "hint": "(1) 求一求分母底数 $x\\ln x$ 的导数；(2) 分子分母同乘 $\\mathrm{e}^x$。",
+      "keySteps": "(1) 原式定义域为 $(0,1)\\cup(1,+\\infty)$。注意到 $(x\\ln x)' = \\ln x + 1$，令 $u = x\\ln x \\ne 0$，则 $\\mathrm{d}u = (1+\\ln x)\\,\\mathrm{d}x$，原式一步化为 $\\int u^{-2}\\,\\mathrm{d}u = -\\frac{1}{u} + C = -\\frac{1}{x\\ln x} + C$（两开区间上常数可独立选取）。\n\n(2) 在 $\\mathbb{R}$ 上分子分母同乘 $\\mathrm{e}^x$，得 $\\int\\frac{\\mathrm{e}^x\\,\\mathrm{d}x}{\\mathrm{e}^{2x}+1} = \\int\\frac{\\mathrm{d}(\\mathrm{e}^x)}{1+(\\mathrm{e}^x)^2} = \\arctan\\mathrm{e}^x + C$。求导验算：$\\frac{\\mathrm{e}^x}{1+\\mathrm{e}^{2x}} = \\frac{1}{\\mathrm{e}^x+\\mathrm{e}^{-x}}$。",
+      "status": "todo"
+    },
+    {
+      "id": "p10",
+      "label": "拓展 #3",
+      "tier": "extra",
+      "sectionHint": "分母有理化 + 凑微分（内层导数的系数）",
+      "source": "方法参照 KIRA 强化篇第四章【例3.7】（1）",
+      "statement": "求不定积分 $\\displaystyle\\int\\frac{x}{\\sqrt{x^2+5}+\\sqrt{x^2-3}}\\,\\mathrm dx$，并写出结果成立的区间。",
+      "hint": "先处理分母中两个根式的和，使分母不再含根号。",
+      "keySteps": "① 定义域：$x^2\\ge 3$，即 $x\\le-\\sqrt3$ 或 $x\\ge\\sqrt3$。\n② 分子、分母同乘 $\\sqrt{x^2+5}-\\sqrt{x^2-3}$。分母变为 $(x^2+5)-(x^2-3)=8$，原式 $=\\dfrac18\\displaystyle\\int x\\left(\\sqrt{x^2+5}-\\sqrt{x^2-3}\\right)\\mathrm dx$。\n③ 由 $x\\,\\mathrm dx=\\dfrac12\\,\\mathrm d(x^2+5)=\\dfrac12\\,\\mathrm d(x^2-3)$ 配系数，得 $\\displaystyle\\int x\\sqrt{x^2+5}\\,\\mathrm dx=\\frac13(x^2+5)^{3/2}+C$。$\\sqrt{x^2-3}$ 那一项同理。\n④ 结果：$\\displaystyle\\frac1{24}\\left[(x^2+5)^{3/2}-(x^2-3)^{3/2}\\right]+C$。$x\\ge\\sqrt3$ 与 $x\\le-\\sqrt3$ 是两个区间，各取一个任意常数。\n⑤ 易错点：漏掉 $\\dfrac12$ 时，系数会写成 $\\dfrac1{12}$。求导验证：$\\dfrac1{24}\\cdot\\dfrac32\\cdot 2x\\sqrt{x^2+5}=\\dfrac{x\\sqrt{x^2+5}}8$ ✓。",
+      "status": "todo"
+    },
+    {
+      "id": "p11",
+      "label": "拓展 #4",
+      "tier": "extra",
+      "sectionHint": "配方 + 正割代换／倒代换：根号的符号、分区间与可逆分支",
+      "source": "改编自 同济《高等数学》第八版上册 习题 4-2 第 2 题（37）",
+      "statement": "求不定积分 $\\displaystyle\\int\\frac{\\mathrm dx}{(x-1)^2\\sqrt{x^2-2x}}$。要求在被积函数有定义的**每一个**区间上分别写出结果，并说明代换所用的区间。",
+      "hint": "先求被积函数的定义域，再对根号内配方。",
+      "keySteps": "① 定义域：$x^2-2x>0$，即 $x>2$ 或 $x<0$。两段分开处理。令 $u=x-1$，原式化为 $\\displaystyle\\int\\frac{\\mathrm du}{u^2\\sqrt{u^2-1}}$，其中 $u>1$ 或 $u<-1$。\n② 当 $u>1$ 时，令 $u=\\sec t$，$t\\in(0,\\tfrac\\pi2)$，此时 $\\tan t>0$，$\\sqrt{u^2-1}=\\tan t$。被积式化为 $\\dfrac{\\sec t\\tan t}{\\sec^2t\\,\\tan t}\\,\\mathrm dt=\\cos t\\,\\mathrm dt$，积分得 $\\sin t=\\dfrac{\\sqrt{u^2-1}}{u}$。\n③ 当 $u<-1$ 时，令 $u=\\sec t$，$t\\in(\\tfrac\\pi2,\\pi)$。此时 $\\tan t<0$，所以 $\\sqrt{u^2-1}=-\\tan t$，这里的负号不能丢。被积式化为 $-\\cos t\\,\\mathrm dt$，积分得 $-\\sin t$。又 $\\sin t>0$，$\\sin t=\\dfrac{\\sqrt{u^2-1}}{|u|}=-\\dfrac{\\sqrt{u^2-1}}{u}$，所以 $-\\sin t=\\dfrac{\\sqrt{u^2-1}}{u}$。\n（另一种做法是倒代换 $u=\\dfrac1t$。当 $u<-1$ 时 $t<0$，要用 $\\sqrt{t^{-2}-1}=\\dfrac{\\sqrt{1-t^2}}{|t|}$。）\n④ 结果：在 $x>2$ 与 $x<0$ 上，原式都等于 $\\displaystyle\\frac{\\sqrt{x^2-2x}}{x-1}+C$。两个区间的常数 $C_1$、$C_2$ 互相独立，回代后不能保留 $t$。\n⑤ 求导验证：$\\left(\\dfrac{\\sqrt{u^2-1}}u\\right)'=\\dfrac{u^2-(u^2-1)}{u^2\\sqrt{u^2-1}}$ ✓。",
+      "status": "todo"
+    },
+    {
+      "id": "p12",
+      "label": "拓展 #5",
+      "tier": "extra",
+      "sectionHint": "三角函数奇次幂的第一步 + 内层导数的系数与负号",
+      "source": "自拟练习",
+      "statement": "填空：$\\displaystyle\\int\\frac{\\sin^3 2x}{\\sqrt{\\cos 2x}}\\,\\mathrm dx=\\underline{\\qquad\\qquad}$。",
+      "hint": "比较 $\\sin 2x$ 与 $\\cos 2x$ 的幂次，决定先拆出哪一个因子。",
+      "keySteps": "① $\\sin 2x$ 是奇次幂。拆出一个 $\\sin 2x$ 与 $\\mathrm dx$ 组成微分，其余的 $\\sin^2 2x$ 写成 $1-\\cos^2 2x$。这样被积式只剩 $\\cos 2x$ 一种三角函数。\n② 令 $u=\\cos 2x$，则 $\\mathrm du=-2\\sin 2x\\,\\mathrm dx$，即 $\\sin 2x\\,\\mathrm dx=-\\dfrac12\\,\\mathrm du$（系数和负号都要写上）。\n③ 原式 $=-\\dfrac12\\displaystyle\\int\\frac{1-u^2}{\\sqrt u}\\,\\mathrm du=-\\dfrac12\\int\\left(u^{-1/2}-u^{3/2}\\right)\\mathrm du=-u^{1/2}+\\dfrac15u^{5/2}+C$。\n④ 回代：$\\displaystyle -\\sqrt{\\cos 2x}+\\frac15(\\cos 2x)^{5/2}+C$，在 $\\cos 2x>0$ 的每个区间上成立。\n⑤ 求导验证：$\\sin 2x\\left(u^{-1/2}-u^{3/2}\\right)=\\dfrac{\\sin 2x(1-\\cos^2 2x)}{\\sqrt{\\cos 2x}}$ ✓。",
+      "status": "todo"
+    }
+  ],
+  "pitfalls": [
+    {
+      "id": "pit1",
+      "title": "内层导数的系数",
+      "symptom": "换元后差一个常数或负号。",
+      "checkAction": "先单写微分等式，再代入积分。",
+      "checked": false
+    },
+    {
+      "id": "pit2",
+      "title": "奇偶幂的第一步",
+      "symptom": "拆出一项后仍混着两种三角函数，无法统一变量。",
+      "checkAction": "同角奇次幂先留一个因子，双偶次幂先写降幂公式。",
+      "checked": false
+    },
+    {
+      "id": "pit3",
+      "title": "根号的符号",
+      "symptom": "把平方开根直接写成原式，负半轴上符号颠倒。",
+      "checkAction": "先写绝对值，再按代换区间决定符号。",
+      "checked": false
+    },
+    {
+      "id": "pit4",
+      "title": "回代后的定义域",
+      "symptom": "答案仍有新变量，或把被积函数的间断点包含在一个区间里。",
+      "checkAction": "换回原变量，在原定义域的每个区间上分别求导。",
+      "checked": false
+    }
+  ]
+}

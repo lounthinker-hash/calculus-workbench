@@ -1,0 +1,88 @@
+{
+  "title": "二次分母 q(x) = x² + px + r 的三种位置与积分归宿",
+  "caption": "当分子为常数 1 时，分母有两个不同实根可拆为对数之差，重根对应负一次幂，无实根则配方后用反正切。",
+  "domain": [
+    -2.4,
+    2.4
+  ],
+  "range": [
+    -1.3,
+    4.2
+  ],
+  "xTicks": [
+    -1,
+    1
+  ],
+  "yTicks": [
+    1,
+    2,
+    3
+  ],
+  "hLines": [
+    {
+      "y": 1,
+      "xFrom": -0.9,
+      "xTo": 0.9,
+      "style": "dashed",
+      "tone": "ochre"
+    }
+  ],
+  "curves": [
+    {
+      "expr": "x^2 + 1",
+      "tone": "ochre",
+      "width": 2.3,
+      "label": "Δ<0：x²+1（恒正）",
+      "labelAt": [
+        0.3,
+        3.38
+      ]
+    },
+    {
+      "expr": "x^2",
+      "tone": "ink",
+      "style": "dashed",
+      "width": 1.8,
+      "label": "Δ=0：x²（重根）",
+      "labelAt": [
+        -1.22,
+        3.65
+      ]
+    },
+    {
+      "expr": "x^2 - 1",
+      "tone": "muted",
+      "style": "dotted",
+      "width": 1.8,
+      "label": "Δ>0：x²−1（两实根）",
+      "labelAt": [
+        0.95,
+        -0.85
+      ]
+    }
+  ],
+  "points": [
+    {
+      "x": 0,
+      "y": 1,
+      "tone": "ochre",
+      "label": "(0, h²)",
+      "pos": "tr"
+    },
+    {
+      "x": 0,
+      "y": 0,
+      "tone": "ink"
+    },
+    {
+      "x": -1,
+      "y": 0,
+      "tone": "danger"
+    },
+    {
+      "x": 1,
+      "y": 0,
+      "tone": "danger"
+    }
+  ]
+}

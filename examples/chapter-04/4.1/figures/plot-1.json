@@ -1,0 +1,145 @@
+{
+  "title": "积分曲线的平移与分区间常数",
+  "caption": "在同一区间上，积分曲线只相差竖直平移。右图中，x = 0 将定义域分成两段，左右两支的积分常数可以独立选取。",
+  "panels": [
+    {
+      "subtitle": "同一区间　F(x) = x²/2 + C",
+      "domain": [
+        -2.2,
+        2.2
+      ],
+      "range": [
+        -1.4,
+        3.2
+      ],
+      "curves": [
+        {
+          "expr": "0.5*x^2 + 1",
+          "tone": "muted",
+          "style": "dashed",
+          "width": 1.5,
+          "label": "C = 1",
+          "labelAt": [
+            0.58,
+            2.43
+          ]
+        },
+        {
+          "expr": "0.5*x^2",
+          "tone": "ochre",
+          "width": 2.2,
+          "label": "C = 0",
+          "labelAt": [
+            0.14,
+            0.56
+          ]
+        },
+        {
+          "expr": "0.5*x^2 - 1",
+          "tone": "muted",
+          "style": "dashed",
+          "width": 1.5,
+          "label": "C = -1",
+          "labelAt": [
+            1.21,
+            -0.76
+          ]
+        }
+      ],
+      "vLines": [
+        {
+          "x": 1,
+          "yFrom": -0.5,
+          "yTo": 1.5,
+          "style": "dashed"
+        }
+      ],
+      "points": [
+        {
+          "x": 1,
+          "y": 1.5,
+          "tone": "muted"
+        },
+        {
+          "x": 1,
+          "y": 0.5,
+          "tone": "ochre",
+          "pos": "right"
+        },
+        {
+          "x": 1,
+          "y": -0.5,
+          "tone": "muted"
+        }
+      ]
+    },
+    {
+      "subtitle": "分段取常数　F(x) = ln|x| + C",
+      "domain": [
+        -3,
+        3
+      ],
+      "range": [
+        -2.4,
+        2.6
+      ],
+      "vLines": [
+        {
+          "x": 0,
+          "style": "asymptote",
+          "label": "断点 x=0"
+        }
+      ],
+      "curves": [
+        {
+          "expr": "ln(abs(x))",
+          "domain": [
+            -3,
+            -0.08
+          ],
+          "tone": "muted",
+          "style": "dashed",
+          "width": 1.3
+        },
+        {
+          "expr": "ln(x)",
+          "domain": [
+            0.08,
+            3
+          ],
+          "tone": "muted",
+          "style": "dashed",
+          "width": 1.3
+        },
+        {
+          "expr": "ln(abs(x)) + 1.1",
+          "domain": [
+            -3,
+            -0.08
+          ],
+          "tone": "ochre",
+          "width": 2.2,
+          "label": "ln(-x)+C₁",
+          "labelAt": [
+            -2.75,
+            2.35
+          ]
+        },
+        {
+          "expr": "ln(x) - 0.7",
+          "domain": [
+            0.08,
+            3
+          ],
+          "tone": "ink",
+          "width": 2.2,
+          "label": "ln x + C₂",
+          "labelAt": [
+            1.47,
+            -1.05
+          ]
+        }
+      ]
+    }
+  ]
+}

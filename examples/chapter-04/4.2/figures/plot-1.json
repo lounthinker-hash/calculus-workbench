@@ -1,0 +1,31 @@
+{
+  "kind": "triangle",
+  "title": "三类二次根式的三角代换",
+  "caption": "图中 a > 0，按 x > 0 的情形标边。若 x < 0，边长取绝对值，三角函数的符号由代换选取的角度范围确定。",
+  "triangles": [
+    {
+      "subtitle": "①　x = a sin t",
+      "angle": "t",
+      "opposite": "x",
+      "adjacent": "√(a² - x²)",
+      "hypotenuse": "a",
+      "note": "cos t = √(a²-x²)/a"
+    },
+    {
+      "subtitle": "②　x = a tan t",
+      "angle": "t",
+      "opposite": "x",
+      "adjacent": "a",
+      "hypotenuse": "√(x² + a²)",
+      "note": "sec t = √(x²+a²)/a"
+    },
+    {
+      "subtitle": "③　x = a sec t",
+      "angle": "t",
+      "opposite": "√(x²-a²)",
+      "adjacent": "a",
+      "hypotenuse": "x",
+      "note": "tan t = √(x²-a²)/a"
+    }
+  ]
+}

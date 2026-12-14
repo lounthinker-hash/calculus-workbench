@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.woff2 binary
+*.webp binary
+# A pair of trailing spaces encodes a Markdown line break.
+*.md whitespace=-blank-at-eol

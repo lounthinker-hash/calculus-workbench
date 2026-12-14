@@ -1,0 +1,237 @@
+{
+  "sectionTitle": "§4.1 不定积分的概念与性质",
+  "goalTag": "从导数找回函数",
+  "figureCaption": "Fig. 1: 先在给定区间上找原函数，能查表就直接积分，需要化简就先做恒等变形，最后求导并核对初值。",
+  "sources": [
+    {
+      "category": "课本",
+      "ref": "同济《高等数学》第八版上册 §4.1",
+      "note": "按知识点对照教材，用求导检验所得的原函数。"
+    },
+    {
+      "category": "讲义资料",
+      "ref": "§4.1 不定积分的概念与性质",
+      "note": "先在给定区间上找原函数，能查表就直接积分，需要化简就先做恒等变形，最后求导并核对初值。"
+    }
+  ],
+  "graph": {
+    "layers": [
+      {
+        "id": "layer_1",
+        "label": "STAGE I · 原函数与区间",
+        "tone": "slate",
+        "nodes": [
+          {
+            "id": "n1",
+            "title": "辨认原函数",
+            "formula": "F'(x)=f(x)",
+            "cue": "区间上每一点都成立，连续性保证原函数存在",
+            "mastery": "new"
+          },
+          {
+            "id": "n2",
+            "title": "写出全体原函数",
+            "formula": "\\int f(x)\\,\\mathrm{d}x=F(x)+C",
+            "cue": "固定一个区间，有初值再确定常数",
+            "mastery": "new"
+          }
+        ]
+      },
+      {
+        "id": "layer_2",
+        "label": "STAGE II · 辨认运算与式形",
+        "tone": "teal",
+        "nodes": [
+          {
+            "id": "n3",
+            "title": "读最外层运算",
+            "formula": "\\mathrm{d}\\!\\int f(x)\\,\\mathrm{d}x=f(x)\\,\\mathrm{d}x,\\quad\\int\\mathrm{d}F=F+C",
+            "cue": "先分清要求函数、微分还是全体原函数",
+            "mastery": "new"
+          },
+          {
+            "id": "n4",
+            "title": "先做恒等变形",
+            "formula": "\\frac{P}{Q}=S+\\frac{R}{Q}\\quad(P=QS+R,\\ Q\\ne0)",
+            "cue": "看能否展开、使用三角恒等式或做多项式除法",
+            "mastery": "new"
+          }
+        ]
+      },
+      {
+        "id": "layer_3",
+        "label": "STAGE III · 查表与验算",
+        "tone": "ochre",
+        "nodes": [
+          {
+            "id": "n5",
+            "title": "按表逐项积分",
+            "formula": "\\int x^\\mu\\,\\mathrm{d}x=\\frac{x^{\\mu+1}}{\\mu+1}+C\\quad(\\mu\\ne-1)",
+            "cue": "识别各项，保留系数，合并积分常数",
+            "mastery": "new"
+          },
+          {
+            "id": "n6",
+            "title": "求导并核对条件",
+            "formula": "G'(x)=f(x)",
+            "cue": "回到原被积函数，再检查区间以及题给的函数值",
+            "mastery": "new"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "from": "n1",
+        "to": "n2",
+        "label": "导数相同则差为常数",
+        "style": "solid"
+      },
+      {
+        "from": "n2",
+        "to": "n3",
+        "label": "求导会消去常数",
+        "style": "solid"
+      },
+      {
+        "from": "n3",
+        "to": "n5",
+        "label": "已能识别表项",
+        "style": "solid"
+      },
+      {
+        "from": "n3",
+        "to": "n4",
+        "label": "暂时认不出表项",
+        "style": "dashed"
+      },
+      {
+        "from": "n4",
+        "to": "n5",
+        "label": "化成基本项的和差",
+        "style": "solid"
+      },
+      {
+        "from": "n5",
+        "to": "n6",
+        "label": "求导还原",
+        "style": "solid"
+      },
+      {
+        "from": "n2",
+        "to": "n6",
+        "label": "有初值时回代",
+        "style": "dashed"
+      }
+    ]
+  },
+  "problems": [
+    {
+      "id": "p1",
+      "label": "上手 #1",
+      "tier": "warmup",
+      "sectionHint": "原函数与积分常数",
+      "source": "改编自 同济《高等数学》第八版上册  §4.1 节末习题第 5 题",
+      "statement": "一条曲线通过 $(-e,3)$，它在任一点处的切线斜率等于该点横坐标的倒数。求曲线在包含该点的最大区间上的方程。",
+      "hint": "把切线斜率写成 $y'$。",
+      "keySteps": "由 $y'=1/x$，经过已知点的区间是 $(-\\infty,0)$。在此 $y=\\ln(-x)+C$。代入得 $3=1+C$，故 $y=\\ln(-x)+2$，$x<0$。",
+      "status": "todo"
+    },
+    {
+      "id": "p2",
+      "label": "上手 #2",
+      "tier": "warmup",
+      "sectionHint": "基本积分表与线性性质",
+      "source": "改编自 同济《高等数学》第八版上册  §4.1 节末习题第 2 题（5）",
+      "statement": "求 $\\displaystyle\\int\\frac{\\mathrm{d}x}{x^3\\sqrt{x}}$。",
+      "hint": "把分母写成 $x$ 的一个幂。",
+      "keySteps": "由 $x>0$，被积函数为 $x^{-7/2}$。积分得 $\\displaystyle-\\frac{2}{5}x^{-5/2}+C=-\\frac{2}{5x^{5/2}}+C$。",
+      "status": "todo"
+    },
+    {
+      "id": "p3",
+      "label": "进阶 #1",
+      "tier": "challenge",
+      "sectionHint": "原函数与积分常数",
+      "source": "分节练习 · 4.1",
+      "statement": "设 $f$ 在实数轴上连续，$F'=f$，且 $F(0)=-2$。若 $f$ 为偶函数，下列哪一项一定成立？\n\nA. $F$ 是偶函数。  \nB. $F$ 是奇函数。  \nC. $F(x)+F(-x)=-4$。  \nD. $F(x)-F(-x)=0$。",
+      "hint": "对 $F(x)+F(-x)$ 求导，留意复合函数的负号。",
+      "keySteps": "$[F(x)+F(-x)]'=f(x)-f(-x)=0$，所以和为常数。令 $x=0$ 可知该常数为 $-4$，选 C。$F(x)=x-2$ 能同时排除另三项。",
+      "status": "todo"
+    },
+    {
+      "id": "p4",
+      "label": "进阶 #2",
+      "tier": "challenge",
+      "sectionHint": "先化简再积分",
+      "source": "参考 同济《高等数学》第八版上册  §4.1 节末习题第 2 题（21）",
+      "statement": "求 $\\displaystyle\\int\\frac{\\cos 2x}{\\cos x-\\sin x}\\,\\mathrm{d}x$。",
+      "hint": "先把 $\\cos 2x$ 写成 $\\sin x$ 和 $\\cos x$ 的式子。",
+      "keySteps": "由 $\\cos 2x=(\\cos x-\\sin x)(\\cos x+\\sin x)$，在 $\\cos x\\ne\\sin x$ 时，被积函数化为 $\\cos x+\\sin x$。答案为 $\\sin x-\\cos x+C$，在原定义域的各个连通区间上 $C$ 可独立选取。",
+      "status": "todo"
+    },
+    {
+      "id": "p5",
+      "label": "进阶 #3",
+      "tier": "challenge",
+      "sectionHint": "积分与求导互逆",
+      "source": "改编自 同济《高等数学》第八版上册  §4.1 节末习题第 4 题",
+      "statement": "汽车以 $18\\,\\mathrm{m/s}$ 的速度沿直线行驶，从开始刹车到停下共行驶 $54\\,\\mathrm m$，其间加速度恒定。取初速度方向为正，求刹车加速度和从刹车到停下所用的时间。",
+      "hint": "设刹车加速度为 $a$，先写 $v'(t)$。",
+      "keySteps": "取刹车时 $t=0,\\ s(0)=0$。由 $v'=a$ 和 $v(0)=18$ 得 $v=18+at$，再由 $s'=v$ 得 $s=18t+at^2/2$。设停车时刻为 $T$，则 $aT=-18$。代入 $s(T)=54$ 得 $54=9T$，故 $T=6\\,\\mathrm{s}$，$a=-3\\,\\mathrm{m/s^2}$。",
+      "status": "todo"
+    },
+    {
+      "id": "p6",
+      "label": "进阶 #4",
+      "tier": "challenge",
+      "sectionHint": "原函数与积分常数",
+      "source": "改编自 同济《高等数学》第八版上册  §4.1 节末习题第 7 题",
+      "statement": "在 $(0,1)$ 上设 $A(x)=\\arcsin(2x-1)$，$B(x)=\\arccos(1-2x)$，$H(x)=2\\arctan\\sqrt{x/(1-x)}$，反三角函数均取主值。它们是否都是 $1/\\sqrt{x-x^2}$ 的原函数？其中哪些在整个区间上相等？说明理由。",
+      "hint": "先写出 $A'(x)$。",
+      "keySteps": "有 $A'=B'=2/\\sqrt{1-(2x-1)^2}=1/\\sqrt{x(1-x)}$。记 $r=\\sqrt{x/(1-x)}$，则 $2rr'=1/(1-x)^2$ 且 $1+r^2=1/(1-x)$，故 $H'=2r'/(1+r^2)=1/[r(1-x)]=1/\\sqrt{x(1-x)}$。三者都是原函数，两两之差为常数。在 $x=1/2$ 处，三者依次取 $0,\\pi/2,\\pi/2$，故 $B=H=A+\\pi/2$，恒相等的一对是 $B,H$。",
+      "status": "todo"
+    },
+    {
+      "id": "p7",
+      "label": "拓展 #1",
+      "tier": "extra",
+      "sectionHint": "先化简再积分",
+      "source": "参考 同济《高等数学》第八版上册 习题 4-1 第 2 题 (22)(17)",
+      "statement": "求下列不定积分：\n\n(1) $\\displaystyle\\int\\frac{\\cos 2x}{\\cos^2 x\\sin^2 x}\\,\\mathrm{d}x$；\n\n(2) $\\displaystyle\\int\\frac{2\\cdot 3^x - 5\\cdot 2^x}{3^x}\\,\\mathrm{d}x$。",
+      "hint": "(1) 将分子 $\\cos 2x$ 改写成同角正余弦平方差再约分；(2) 逐项除以 $3^x$ 并把指数项合并成同一底数。",
+      "keySteps": "(1) 在 $x \\ne \\frac{k\\pi}{2}$（$k\\in\\mathbb{Z}$）的各开区间上，由 $\\cos 2x = \\cos^2 x - \\sin^2 x$ 拆项约分：$\\int\\frac{\\cos^2 x - \\sin^2 x}{\\cos^2 x\\sin^2 x}\\,\\mathrm{d}x = \\int(\\csc^2 x - \\sec^2 x)\\,\\mathrm{d}x = -\\cot x - \\tan x + C$（各连通开区间常数可独立选取，亦写作 $-2\\cot 2x + C$）。求导核对：$(-\\cot x - \\tan x)' = \\csc^2 x - \\sec^2 x = \\frac{\\cos 2x}{\\cos^2 x\\sin^2 x}$。\n\n(2) 在 $\\mathbb{R}$ 上逐项同除 $3^x$ 得 $\\int\\left[2 - 5\\left(\\frac{2}{3}\\right)^x\\right]\\mathrm{d}x = 2x - \\frac{5}{\\ln(2/3)}\\left(\\frac{2}{3}\\right)^x + C = 2x + \\frac{5}{\\ln 3 - \\ln 2}\\left(\\frac{2}{3}\\right)^x + C$（切勿漏除底数的自然对数 $\\ln\\frac{2}{3}$）。",
+      "status": "todo"
+    }
+  ],
+  "pitfalls": [
+    {
+      "id": "pit1",
+      "title": "漏写或多留积分常数",
+      "symptom": "把一个原函数、全体原函数和已给初值的函数写成同一种答案。",
+      "checkAction": "圈出所求对象，求全体时补 C，有初值时代回定 C。",
+      "checked": false
+    },
+    {
+      "id": "pit2",
+      "title": "跨越无定义点使用同一个常数",
+      "symptom": "对数、约分或三角式的化简掩盖了原定义域的断点。",
+      "checkAction": "先划分原式的定义区间，再逐区间解释常数。",
+      "checked": false
+    },
+    {
+      "id": "pit3",
+      "title": "混用求导与微分记号",
+      "symptom": "最外层做微分，结果却只写了函数值。",
+      "checkAction": "辨认最外层运算，微分结果保留相应的微分因子。",
+      "checked": false
+    },
+    {
+      "id": "pit4",
+      "title": "忽略积分公式的条件",
+      "symptom": "幂指数加一后分母为零，或把含根式的公式用到了区间外。",
+      "checkAction": "先查幂指数与根式定义域，有端点条件时另查单侧连续性。",
+      "checked": false
+    }
+  ]
+}

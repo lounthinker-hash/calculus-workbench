@@ -1,0 +1,300 @@
+{
+  "sectionTitle": "§4.4 有理函数的积分",
+  "goalTag": "先除法，再拆分",
+  "figureCaption": "Fig. 1　多项式商先做次数检查，简单根式和三角有理式经换元也回到同一流程，最后回代求导。",
+  "sources": [
+    {
+      "category": "课本",
+      "ref": "同济《高等数学》第八版上册 §4.4",
+      "note": "按知识点对照教材，用求导检验所得的原函数。"
+    },
+    {
+      "category": "讲义资料",
+      "ref": "§4.4 有理函数的积分",
+      "note": "多项式商先做次数检查，简单根式和三角有理式经换元也回到同一流程，最后回代求导。"
+    }
+  ],
+  "graph": {
+    "layers": [
+      {
+        "id": "layer_1",
+        "label": "STAGE I · 辨认被积式",
+        "tone": "slate",
+        "nodes": [
+          {
+            "id": "r",
+            "title": "多项式的商",
+            "formula": "P(x)/Q(x)",
+            "cue": "先找原式无定义的点，再比较次数",
+            "mastery": "new"
+          },
+          {
+            "id": "root",
+            "title": "简单根式",
+            "formula": "t=\\sqrt[n]{ax+b}",
+            "cue": "同底不同根取共同根次，分式根号可整根换元",
+            "mastery": "new"
+          },
+          {
+            "id": "trig",
+            "title": "三角有理式",
+            "formula": "R(\\sin x,\\cos x)",
+            "cue": "先看恒等化简与现成微分，再考虑半角",
+            "mastery": "new"
+          }
+        ]
+      },
+      {
+        "id": "layer_2",
+        "label": "STAGE II · 整理分式",
+        "tone": "teal",
+        "nodes": [
+          {
+            "id": "proper",
+            "title": "分出商与余式",
+            "formula": "P=SQ+T",
+            "cue": "余式为零或次数低于分母，再检查余式与分母导数的关系",
+            "mastery": "new"
+          }
+        ]
+      },
+      {
+        "id": "layer_3",
+        "label": "STAGE III · 逐项积分",
+        "tone": "ochre",
+        "nodes": [
+          {
+            "id": "direct",
+            "title": "分母的对数导数",
+            "formula": "\\int \\frac{Q'}{Q}\\,\\mathrm{d}x=\\ln\\lvert Q\\rvert+C",
+            "cue": "分子与分母导数只差常数倍",
+            "mastery": "new"
+          },
+          {
+            "id": "linear",
+            "title": "一次因式及其幂",
+            "formula": "\\sum_{j=1}^{m}\\frac{A_j}{(x-a)^j}",
+            "cue": "从一次列到重数，比较系数后再删零项",
+            "mastery": "new"
+          },
+          {
+            "id": "quad",
+            "title": "不可约二次因式及其幂",
+            "formula": "\\sum_{j=1}^{n}\\frac{B_jx+D_j}{q(x)^j}",
+            "cue": "每层留一次分子，拆出导数项，再处理常数余项",
+            "mastery": "new"
+          }
+        ]
+      },
+      {
+        "id": "layer_4",
+        "label": "STAGE IV · 回代与检验",
+        "tone": "plum",
+        "nodes": [
+          {
+            "id": "check",
+            "title": "回到原变量",
+            "formula": "F'(x)=f(x)",
+            "cue": "在原题的连续区间检查符号、常数和换元引入的断点",
+            "mastery": "new"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "from": "r",
+        "to": "proper",
+        "label": "直接比较次数",
+        "style": "solid"
+      },
+      {
+        "from": "root",
+        "to": "proper",
+        "label": "根式换元后",
+        "style": "solid"
+      },
+      {
+        "from": "trig",
+        "to": "proper",
+        "label": "半角换元后",
+        "style": "solid"
+      },
+      {
+        "from": "trig",
+        "to": "check",
+        "label": "化简后可直接积分",
+        "style": "dashed"
+      },
+      {
+        "from": "proper",
+        "to": "check",
+        "label": "余式为零，积分商",
+        "style": "dashed"
+      },
+      {
+        "from": "proper",
+        "to": "direct",
+        "label": "余式正比分母导数",
+        "style": "dashed"
+      },
+      {
+        "from": "proper",
+        "to": "linear",
+        "label": "分母含一次因式",
+        "style": "solid"
+      },
+      {
+        "from": "proper",
+        "to": "quad",
+        "label": "分母含不可约二次因式",
+        "style": "solid"
+      },
+      {
+        "from": "direct",
+        "to": "check",
+        "label": "验对数项",
+        "style": "solid"
+      },
+      {
+        "from": "linear",
+        "to": "check",
+        "label": "验对数项或幂次",
+        "style": "solid"
+      },
+      {
+        "from": "quad",
+        "to": "check",
+        "label": "验配方后的系数",
+        "style": "solid"
+      }
+    ]
+  },
+  "problems": [
+    {
+      "id": "p1",
+      "label": "上手 #1",
+      "tier": "warmup",
+      "sectionHint": "假分式先做除法",
+      "source": "改编自 同济《高等数学》第八版上册  §4.4 节后第 1 题",
+      "statement": "求 $\\displaystyle\\int\\frac{x^3}{x+2}\\,\\mathrm{d}x$。",
+      "hint": "先求商的最高次项。",
+      "keySteps": "$x^3=(x+2)(x^2-2x+4)-8$。逐项积分得 $\\displaystyle\\frac{x^3}{3}-x^2+4x-8\\ln|x+2|+C$，在 $x\\ne-2$ 的各区间成立。",
+      "status": "todo"
+    },
+    {
+      "id": "p2",
+      "label": "上手 #2",
+      "tier": "warmup",
+      "sectionHint": "拆成部分分式",
+      "source": "§4.4 · 变式练习",
+      "statement": "填空　$\\displaystyle\\int\\frac{\\mathrm{d}x}{x^2-2x-8}=$ ______。",
+      "hint": "求分母的两个零点。",
+      "keySteps": "$x^2-2x-8=(x-4)(x+2)$。被积函数等于 $\\tfrac16(\\tfrac1{x-4}-\\tfrac1{x+2})$，故填 $\\displaystyle\\frac16\\ln\\left|\\frac{x-4}{x+2}\\right|+C$，$x\\ne-2,4$。",
+      "status": "todo"
+    },
+    {
+      "id": "p3",
+      "label": "上手 #3",
+      "tier": "warmup",
+      "sectionHint": "三角有理式与半角代换",
+      "source": "改编自 同济《高等数学》第八版上册  §4.4 节后第 15 题",
+      "statement": "求 $\\displaystyle\\int\\frac{\\mathrm{d}x}{5+3\\cos x}$。",
+      "hint": "试写 $t=\\tan(x/2)$。",
+      "keySteps": "【考场常规写法】在单支区间 $((2k-1)\\pi,(2k+1)\\pi)$ 上令 $t=\\tan(x/2)$，连同微分代入得 $\\int\\frac{\\mathrm{d}t}{4+t^2}=\\frac12\\arctan\\frac{t}{2}+C=\\frac12\\arctan\\!\\left(\\frac{1}{2}\\tan\\frac{x}{2}\\right)+C$（$x\\ne(2k+1)\\pi$，期末常规计算写至此即满分）。【全实轴延拓（进阶）】因原被积函数在 $\\mathbb{R}$ 上处处连续，若要求全实轴上的一个原函数，各支取 $C_k=C_0+\\frac{k\\pi}{2}$ 并在奇数倍 $\\pi$ 处取两侧共同极限即可光滑衔接。",
+      "status": "todo"
+    },
+    {
+      "id": "p4",
+      "label": "进阶 #1",
+      "tier": "challenge",
+      "sectionHint": "拆成部分分式",
+      "source": "自拟练习",
+      "statement": "填空　设 $P(x)=ax^2+bx+c$，$a,b,c\\in\\mathbb R$。存在实常数 $A,B$，使 $\\displaystyle\\frac{P(x)}{(x-1)^2(x+1)}=\\frac{A}{(x-1)^2}+\\frac{B}{x+1}$ 对所有 $x\\ne\\pm1$ 成立。用 $a,b,c$ 表示的充要条件是 ______。再写一个满足上述形式且使该等式无法成立的具体多项式 $P(x)=$ ______。",
+      "hint": "把等式两边同乘原分母。",
+      "keySteps": "通分给出 $P(x)=A(x+1)+B(x-1)^2=Bx^2+(A-2B)x+(A+B)$。故 $B=a$、$A=b+2a$，充要条件为 $c=3a+b$（移项写作 $3a+b-c=0$ 亦可）。反例可填 $P(x)=1$（或 $P(x)=x^2$ 等任意满足 $c\\ne 3a+b$ 的多项式）。",
+      "status": "todo"
+    },
+    {
+      "id": "p5",
+      "label": "进阶 #2",
+      "tier": "challenge",
+      "sectionHint": "拆成部分分式前的分子检查",
+      "source": "自拟练习",
+      "statement": "求 $\\displaystyle\\int\\frac{3x^2+2x+1}{(x+1)(x^2+1)}\\,\\mathrm{d}x$。",
+      "hint": "先观察被积式的整体结构，再决定是否拆项。",
+      "keySteps": "令 $Q=(x+1)(x^2+1)$，则 $Q'=3x^2+2x+1$。积分等于 $\\ln|(x+1)(x^2+1)|+C$，在 $x<-1$ 或 $x>-1$ 上成立。",
+      "status": "todo"
+    },
+    {
+      "id": "p6",
+      "label": "进阶 #3",
+      "tier": "challenge",
+      "sectionHint": "二次分母的凑导数与配方",
+      "source": "改编自 同济《高等数学》第八版上册  §4.4 节后第 11 题",
+      "statement": "求 $\\displaystyle\\int\\frac{x+2}{(x^2+1)(x^2+x+1)}\\,\\mathrm{d}x$。",
+      "hint": "先给两个二次因式各配一个一般的一次分子。",
+      "keySteps": "通分比较系数得 $\\frac{-2x+1}{x^2+1}+\\frac{2x+1}{x^2+x+1}$。前一项积分为 $-\\ln(x^2+1)+\\arctan x$，后一项积分为 $\\ln(x^2+x+1)$。合得 $\\displaystyle\\ln\\frac{x^2+x+1}{x^2+1}+\\arctan x+C$，对所有实数成立。",
+      "status": "todo"
+    },
+    {
+      "id": "p7",
+      "label": "进阶 #4",
+      "tier": "challenge",
+      "sectionHint": "简单根式代换",
+      "source": "改编自 同济《高等数学》第八版上册  §4.4 节后第 23 题",
+      "statement": "分别在 $(-2,0)$ 和 $(0,2)$ 上求 $\\displaystyle\\int\\sqrt{\\frac{2-x}{2+x}}\\,\\frac{\\mathrm{d}x}{x}$。",
+      "hint": "把整个平方根记为 $t$。",
+      "keySteps": "记 $r(x)=\\sqrt{(2-x)/(2+x)}$，令 $t=r(x)>0$，则 $x=2(1-t^2)/(1+t^2)$，$\\mathrm{d}x=-8t\\,\\mathrm{d}t/(1+t^2)^2$。原积分化成 $\\int[2/(1+t^2)-2/(1-t^2)]\\,\\mathrm{d}t=2\\arctan t+\\ln\\left|\\frac{1-t}{1+t}\\right|+C$。按两区间分别去绝对值：在 $(-2,0)$ 上 $r(x)>1$，结果为 $2\\arctan r(x)+\\ln\\frac{r(x)-1}{r(x)+1}+C_1$（有理化亦写作 $2\\arctan r(x)+\\ln\\frac{2-\\sqrt{4-x^2}}{-x}+C_1$）；在 $(0,2)$ 上 $0<r(x)<1$，结果为 $2\\arctan r(x)+\\ln\\frac{1-r(x)}{1+r(x)}+C_2$（有理化即 $2\\arctan r(x)+\\ln\\frac{2-\\sqrt{4-x^2}}{x}+C_2$）。",
+      "status": "todo"
+    },
+    {
+      "id": "p8",
+      "label": "拓展 #1",
+      "tier": "extra",
+      "sectionHint": "拆成部分分式",
+      "source": "参考 同济《高等数学》第八版上册 习题 4-4 第 5 题",
+      "statement": "求 $\\displaystyle\\int \\frac{3}{x^3+1}\\,\\mathrm{d}x$。",
+      "hint": "先对分母 $x^3+1$ 做实数范围内的因式分解。",
+      "keySteps": "原式定义域为 $x \\ne -1$。由立方和公式分解分母 $x^3+1 = (x+1)(x^2-x+1)$（其中 $q(x)=x^2-x+1$ 判别式 $\\Delta=-3<0$，恒正）。设 $\\frac{3}{(x+1)(x^2-x+1)} = \\frac{A}{x+1} + \\frac{Bx+D}{x^2-x+1}$，通分得 $3 = A(x^2-x+1) + (Bx+D)(x+1)$：代 $x=-1$ 得 $A=1$；比 $x^2$ 项系数得 $B=-1$；代 $x=0$ 得 $D=2$。将二次项分子按 $q'(x)=2x-1$ 拆为 $-x+2 = -\\frac{1}{2}(2x-1) + \\frac{3}{2}$，并配方 $q(x)=\\left(x-\\frac{1}{2}\\right)^2+\\left(\\frac{\\sqrt{3}}{2}\\right)^2$，逐项积分得 $\\ln|x+1| - \\frac{1}{2}\\ln(x^2-x+1) + \\sqrt{3}\\arctan\\frac{2x-1}{\\sqrt{3}} + C$（在 $(-\\infty,-1)$ 与 $(-1,+\\infty)$ 上常数可独立选取）。",
+      "status": "todo"
+    }
+  ],
+  "pitfalls": [
+    {
+      "id": "pit1",
+      "title": "假分式漏商",
+      "symptom": "直接设部分分式，无法匹配最高次项。",
+      "checkAction": "写出分子等于商乘分母加余式，并检查余式次数。",
+      "checked": false
+    },
+    {
+      "id": "pit2",
+      "title": "重因子漏层或二次分子少一项",
+      "symptom": "通分后找不到满足恒等式的系数。",
+      "checkAction": "按重数逐层列项，每个不可约二次因式的每层先留两个系数。",
+      "checked": false
+    },
+    {
+      "id": "pit3",
+      "title": "套错对数或反正切公式",
+      "symptom": "求导后多出一个倍数，或者分母的幂次对不上。",
+      "checkAction": "先写出分母导数，再标明分母幂次和配方后的正数。",
+      "checked": false
+    },
+    {
+      "id": "pit4",
+      "title": "丢失定义域或换元区间",
+      "symptom": "约分后补进原式的空点，或在半角坐标的断点直接代值。",
+      "checkAction": "在原式标出分母零点和实根范围，另记换元坐标的断点。",
+      "checked": false
+    },
+    {
+      "id": "pit5",
+      "title": "回代遗漏",
+      "symptom": "最后一行仍含辅助变量，或求导时缺少换元的导数。",
+      "checkAction": "把结果写成原变量的函数，在原式的连续区间求导核对。",
+      "checked": false
+    }
+  ]
+}

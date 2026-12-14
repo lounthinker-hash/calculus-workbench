@@ -1,0 +1,235 @@
+{
+  "sectionTitle": "§4.3 分部积分法",
+  "goalTag": "判断分部后的余项",
+  "figureCaption": "Fig. 1: 先查整体能否凑微分，再根据余项是降次、循环还是待换元，决定分部积分的下一步。",
+  "sources": [
+    {
+      "category": "课本",
+      "ref": "同济《高等数学》第八版上册 §4.3",
+      "note": "按知识点对照教材，用求导检验所得的原函数。"
+    },
+    {
+      "category": "讲义资料",
+      "ref": "§4.3 分部积分法",
+      "note": "先查整体能否凑微分，再根据余项是降次、循环还是待换元，决定分部积分的下一步。"
+    }
+  ],
+  "graph": {
+    "layers": [
+      {
+        "id": "layer_1",
+        "label": "STAGE I · 识别结构",
+        "tone": "slate",
+        "nodes": [
+          {
+            "id": "n1",
+            "title": "整体凑微分",
+            "formula": "\\mathrm d(g(x))=g'(x)\\,\\mathrm dx",
+            "cue": "先找内层导数，检查原式定义域。",
+            "mastery": "new"
+          }
+        ]
+      },
+      {
+        "id": "layer_2",
+        "label": "STAGE II · 一次分部",
+        "tone": "teal",
+        "nodes": [
+          {
+            "id": "n2",
+            "title": "选 u 与 dv",
+            "formula": "\\int u\\,\\mathrm dv=uv-\\int v\\,\\mathrm du",
+            "cue": "先写出 v，再比较余项。",
+            "mastery": "new"
+          }
+        ]
+      },
+      {
+        "id": "layer_3",
+        "label": "STAGE III · 处理余项",
+        "tone": "ochre",
+        "nodes": [
+          {
+            "id": "n3",
+            "title": "连续分部与递推",
+            "formula": "I_n=\\frac{x^ne^{ax}}a-\\frac na I_{n-1}",
+            "cue": "多项式次数下降，a 非零。",
+            "mastery": "new"
+          },
+          {
+            "id": "n4",
+            "title": "循环分部",
+            "formula": "I=A+\\lambda I\\Longrightarrow (1-\\lambda)I=A",
+            "cue": "核对重现的积分和系数，系数允许时移项求解。",
+            "mastery": "new"
+          },
+          {
+            "id": "n5",
+            "title": "换元衔接",
+            "formula": "\\mathrm dx=\\frac{2\\,\\mathrm dt}{1+t^2},\\quad t=\\tan(x/2)",
+            "cue": "换元前后检查定义域，积分结束后回代。",
+            "mastery": "new"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "from": "n1",
+        "to": "n2",
+        "label": "需要把导数转给另一因子",
+        "style": "solid"
+      },
+      {
+        "from": "n2",
+        "to": "n3",
+        "label": "余项降次",
+        "style": "solid"
+      },
+      {
+        "from": "n2",
+        "to": "n4",
+        "label": "原积分重现",
+        "style": "solid"
+      },
+      {
+        "from": "n1",
+        "to": "n5",
+        "label": "先用代换简化",
+        "style": "dashed"
+      },
+      {
+        "from": "n5",
+        "to": "n2",
+        "label": "换元后仍需分部",
+        "style": "dashed"
+      },
+      {
+        "from": "n2",
+        "to": "n5",
+        "label": "余项可换元",
+        "style": "dashed"
+      }
+    ]
+  },
+  "problems": [
+    {
+      "id": "p1",
+      "label": "上手 #1",
+      "tier": "warmup",
+      "sectionHint": "选 u 与 dv",
+      "source": "§4.3 · 变式练习",
+      "statement": "求 $\\displaystyle\\int x\\sin(3x)\\,\\mathrm dx$。",
+      "hint": "先写出 $\\sin(3x)$ 的一个原函数。",
+      "keySteps": "取 $u=x$，$v=-\\cos(3x)/3$。得 $-\\dfrac{x\\cos(3x)}3+\\dfrac13\\int\\cos(3x)\\,\\mathrm dx=-\\dfrac{x\\cos(3x)}3+\\dfrac{\\sin(3x)}9+C$。",
+      "status": "todo"
+    },
+    {
+      "id": "p2",
+      "label": "上手 #2",
+      "tier": "warmup",
+      "sectionHint": "连续分部与递推",
+      "source": "§4.3 · 变式练习",
+      "statement": "求 $\\displaystyle\\int x^2e^{2x}\\,\\mathrm dx$。",
+      "hint": "写出 $e^{2x}$ 的一个原函数。",
+      "keySteps": "第一次分部得 $\\frac12 x^2e^{2x}-\\int xe^{2x}\\,\\mathrm dx$。第二次求得 $\\int xe^{2x}\\,\\mathrm dx=\\frac12 xe^{2x}-\\frac14e^{2x}+C$。合并为 $e^{2x}\\left(\\frac{x^2}2-\\frac{x}2+\\frac14\\right)+C$。",
+      "status": "todo"
+    },
+    {
+      "id": "p3",
+      "label": "上手 #3",
+      "tier": "warmup",
+      "sectionHint": "循环分部",
+      "source": "§4.3 · 变式练习",
+      "statement": "求 $\\displaystyle\\int e^x\\sin(2x)\\,\\mathrm dx$。",
+      "hint": "先取 $u=\\sin(2x)$，写出 $\\mathrm du$。",
+      "keySteps": "记 $I=\\int e^x\\sin(2x)\\,\\mathrm dx$，$J=\\int e^x\\cos(2x)\\,\\mathrm dx$。分部得 $I=e^x\\sin(2x)-2J$，$J=e^x\\cos(2x)+2I$。代入得 $I=\\frac{e^x}{5}(\\sin(2x)-2\\cos(2x))+C$。",
+      "status": "todo"
+    },
+    {
+      "id": "p4",
+      "label": "进阶 #1",
+      "tier": "challenge",
+      "sectionHint": "选 u 与 dv",
+      "source": "§4.3 · 变式练习",
+      "statement": "在同一开区间上，设 $u,v$ 可微，$w=v+1$，$A'=vu'$，$B'=wu'$。下列哪项必然成立？\n\nA. $B-A$ 为常数。\n\nB. $B-A-u$ 为常数。\n\nC. $B-A+u$ 为常数。\n\nD. $uv-A=uw-B$ 恒成立。",
+      "hint": "把 $B'$ 与 $A'$ 相减。",
+      "keySteps": "选 B。$(B-A)'=(w-v)u'=u'$。取 $u=v=x$，$A=x^2/2$，$B=x^2/2+x+1$，即可分别反驳 A、C、D。D 的左右两式相差常数。",
+      "status": "todo"
+    },
+    {
+      "id": "p5",
+      "label": "进阶 #2",
+      "tier": "challenge",
+      "sectionHint": "换元衔接",
+      "source": "自拟练习",
+      "statement": "在 $x<-2$ 上求 $\\displaystyle\\int\\frac{x^3}{\\sqrt{x^2-4}}\\,\\mathrm dx$。",
+      "hint": "把 $x^3\\,\\mathrm dx$ 写成 $x^2\\cdot x\\,\\mathrm dx$。",
+      "keySteps": "取 $u=x^2-4>0$，$x\\,\\mathrm dx=\\frac12\\,\\mathrm du$。得 $\\frac12\\int(u+4)u^{-1/2}\\,\\mathrm du=\\frac13(x^2-4)^{3/2}+4\\sqrt{x^2-4}+C$。",
+      "status": "todo"
+    },
+    {
+      "id": "p6",
+      "label": "进阶 #3",
+      "tier": "challenge",
+      "sectionHint": "选 u 与 dv",
+      "source": "分节练习 · 4.3",
+      "statement": "在 $x>1$ 上求 $\\displaystyle\\int\\left(2x\\ln\\ln x+\\frac{x}{\\ln x}\\right)\\,\\mathrm dx$。",
+      "hint": "先对第一项分部，令 $u=\\ln\\ln x$，$\\mathrm dv=2x\\,\\mathrm dx$。",
+      "keySteps": "第一项分部得 $x^2\\ln\\ln x-\\int\\frac{x}{\\ln x}\\,\\mathrm dx$，余项恰好抵消第二项。故原积分为 $x^2\\ln\\ln x+C$。",
+      "status": "todo"
+    },
+    {
+      "id": "p7",
+      "label": "进阶 #4",
+      "tier": "challenge",
+      "sectionHint": "换元衔接",
+      "source": "§4.3 · 变式练习",
+      "statement": "在 $x>0$ 上求 $\\displaystyle\\int\\frac{xe^{2x}}{\\sqrt{e^{2x}-1}}\\,\\mathrm dx$。",
+      "hint": "求 $\\sqrt{e^{2x}-1}$ 的导数，再对照被积式。",
+      "keySteps": "由 $\\frac{e^{2x}\\,\\mathrm dx}{\\sqrt{e^{2x}-1}}=\\mathrm d\\sqrt{e^{2x}-1}$，先分部消去 $x$ 得 $x\\sqrt{e^{2x}-1}-\\int\\sqrt{e^{2x}-1}\\,\\mathrm dx$；再令 $t=\\sqrt{e^{2x}-1}>0$（$e^{2x}=1+t^2$，$\\mathrm dx=\\frac{t}{1+t^2}\\,\\mathrm dt$），余项化为 $\\int\\frac{t^2}{1+t^2}\\,\\mathrm dt=t-\\arctan t+C_1$，回代整理得 $(x-1)\\sqrt{e^{2x}-1}+\\arctan\\sqrt{e^{2x}-1}+C$。",
+      "status": "todo"
+    },
+    {
+      "id": "p8",
+      "label": "拓展 #1",
+      "tier": "extra",
+      "sectionHint": "换元衔接",
+      "source": "参考 同济《高等数学》第八版上册 习题 4-3 第 24 题",
+      "statement": "求不定积分 $\\displaystyle\\int \\mathrm{e}^{\\sqrt{3x+9}}\\,\\mathrm{d}x$。",
+      "hint": "令整个根式为 $t$，反解出 $x$ 后写出 $\\mathrm{d}x$ 再做分部。",
+      "keySteps": "在 $x \\ge -3$ 上令 $t = \\sqrt{3x+9} \\ge 0$，反解得 $x = \\frac{t^2-9}{3}$，$\\mathrm{d}x = \\frac{2}{3}t\\,\\mathrm{d}t$。代入原式并用分部积分：$\\int \\mathrm{e}^{\\sqrt{3x+9}}\\,\\mathrm{d}x = \\frac{2}{3}\\int t\\mathrm{e}^t\\,\\mathrm{d}t = \\frac{2}{3}\\int t\\,\\mathrm{d}(\\mathrm{e}^t) = \\frac{2}{3}\\left(t\\mathrm{e}^t - \\int \\mathrm{e}^t\\,\\mathrm{d}t\\right) = \\frac{2}{3}(t-1)\\mathrm{e}^t + C = \\frac{2}{3}\\left(\\sqrt{3x+9}-1\\right)\\mathrm{e}^{\\sqrt{3x+9}} + C$。（在 $x>-3$ 上求导得 $\\frac{2}{3}\\cdot\\frac{3}{2\\sqrt{3x+9}}\\bigl[1+(\\sqrt{3x+9}-1)\\bigr]\\mathrm{e}^{\\sqrt{3x+9}} = \\mathrm{e}^{\\sqrt{3x+9}}$；端点 $x=-3$ 处右导数亦为 $1$。）",
+      "status": "todo"
+    }
+  ],
+  "pitfalls": [
+    {
+      "id": "pit1",
+      "title": "过早做分部",
+      "symptom": "被积式整体能凑内层微分，拆乘积会增加余项。",
+      "checkAction": "先圈内层，再与它的导数对照。",
+      "checked": false
+    },
+    {
+      "id": "pit2",
+      "title": "漏负号或复合角系数",
+      "symptom": "求 v 与积分余项时都可能漏掉倍率。",
+      "checkAction": "写出 v 后先求导，再把公式里的减号带入下一行。",
+      "checked": false
+    },
+    {
+      "id": "pit3",
+      "title": "循环项误消",
+      "symptom": "原积分重现时漏查系数，或混用不同原函数的常数。",
+      "checkAction": "统一用同一个 I，移项前核对系数，末行补常数。",
+      "checked": false
+    },
+    {
+      "id": "pit4",
+      "title": "换元后漏查定义域或回代",
+      "symptom": "半角代换的断点容易误当成原式的奇点，根式回代容易漏支。",
+      "checkAction": "先圈原定义域，开根号写绝对值，回代后核对变量与适用区间。",
+      "checked": false
+    }
+  ]
+}

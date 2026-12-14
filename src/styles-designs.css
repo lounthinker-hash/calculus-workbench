@@ -1,0 +1,1517 @@
+/* ==========================================================================
+   Structural designs: html[data-design='…']
+   - classic       : the original xuan-paper look (no rules here, untouched)
+   - study-os      : 清简 · calm modern study OS (sans UI, soft neutral surfaces,
+                     one cobalt accent, rounded crisp cards, app-bar framing)
+   Every selector is scoped under html[data-design='<id>'] and the palette is
+   redefined here, so each design looks the same whatever data-theme is set.
+   Dark data-themes (ink-scroll / mono-dark / warm-night) get each design's own
+   night palette. Loaded after styles.css and styles-study.css.
+   Zero mint / teal: every hue here is outside 100°–190° or unsaturated.
+   ========================================================================== */
+
+/* ==========================================================================
+   0. Shared: strip classical ornaments in study-os
+   ========================================================================== */
+html[data-design='study-os'] .classical-seal-chip,
+html[data-design='study-os'] .scroll-colophon,
+html[data-design='study-os'] .spine-fishtail {
+  display: none !important;
+}
+
+html[data-design='study-os'] .manuscript-sheet::before,
+html[data-design='study-os'] .icon-rail::after,
+html[data-design='study-os'] .math-markdown h1::after {
+  content: none !important;
+  display: none !important;
+}
+
+html[data-design='study-os'] .craft-app,
+html[data-design='study-os'] .paper-stage,
+html[data-design='study-os'] .companion-card,
+html[data-design='study-os'] .drawer-panel {
+  background-image: none !important;
+}
+
+html[data-design='study-os'] .stage-resizer-pill {
+  display: block;
+}
+
+html[data-design='study-os'] .tutor-session-dot.live {
+  animation: none;
+}
+
+html[data-design='study-os'] .math-markdown p > strong,
+html[data-design='study-os'] .math-markdown li > strong {
+  background: none;
+  padding: 0;
+  border-radius: 0;
+}
+
+/* Brush-font optical tuning from styles.css must not leak into the new type systems */
+html[data-design='study-os'] .math-markdown {
+  font-size: var(--reading-size, 16px);
+  line-height: var(--reading-lh, 1.88);
+}
+
+html[data-design='study-os'] .math-markdown .katex {
+  font-size: 1.04em;
+}
+
+html[data-design='study-os'] .math-markdown .katex-display .katex {
+  font-size: 1.08em;
+}
+
+html[data-design='study-os'] button,
+html[data-design='study-os'] input,
+html[data-design='study-os'] select,
+html[data-design='study-os'] textarea {
+  font-family: var(--font-ui);
+}
+
+/* ==========================================================================
+   1. STUDY-OS · 清简
+   ========================================================================== */
+
+/* ---------- 1.1 Tokens (light) ---------- */
+html[data-design='study-os'] {
+  color-scheme: light;
+
+  --font-ui: 'Segoe UI Variable Text', 'Segoe UI', 'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', system-ui, sans-serif;
+  --font-heading: 'Segoe UI Variable Display', 'Segoe UI', 'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', system-ui, sans-serif;
+  --font-reading: 'Segoe UI Variable Text', 'Segoe UI', 'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', system-ui, sans-serif;
+  --font-mono: 'Cascadia Code', 'JetBrains Mono', Consolas, monospace;
+
+  --bg-desk: #f1f2f5;
+  --bg-rail: #ffffff;
+  --bg-surface: #ffffff;
+  --bg-paper-warm: #f7f8fa;
+  --bg-subtle: #f0f2f5;
+  --bg-stage: #f5f6f8;
+  --bg-hover: #eaedf2;
+  --bg-eq: #f5f7fb;
+  --bg-quote: #f6f7fa;
+  --bg-card-done: #f8f9fb;
+  --bg-float: rgba(255, 255, 255, 0.95);
+
+  --border: rgba(17, 24, 39, 0.085);
+  --border-strong: rgba(17, 24, 39, 0.17);
+  --hairline: #e5e8ed;
+  --paper-rule-line: #e5e8ed;
+  --paper-rule-strong: #cfd4dc;
+
+  --ink-navy: #0f172a;
+  --ink-heading: #111827;
+  --ink-main: #1f2633;
+  --ink-secondary: #465061;
+  --ink-muted: #5f6673;
+
+  --accent: #3451d1;
+  --accent-hover: #2a43b3;
+  --accent-fg: #ffffff;
+  --accent-soft: #eef1fd;
+
+  --slate: #3451d1;
+  --slate-soft: #eef1fd;
+  --teal: #3f4d8f;
+  --teal-soft: #eef0f8;
+  --ochre: #b45309;
+  --ochre-soft: #fff5e8;
+  --plum: #6d4fc2;
+  --plum-soft: #f3f0fb;
+  --graph-edge: #a3aab8;
+  --focus-ring: #3451d1;
+  --danger: #c02626;
+
+  --radius-sheet: 18px;
+  --radius-card: 14px;
+  --radius-sm: 10px;
+
+  --shadow-sheet: 0 1px 2px rgba(15, 23, 42, 0.04), 0 2px 8px rgba(15, 23, 42, 0.03);
+  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --shadow-card-hover: 0 2px 4px rgba(15, 23, 42, 0.05), 0 8px 20px rgba(15, 23, 42, 0.07);
+  --shadow-float: 0 12px 32px rgba(15, 23, 42, 0.13), 0 2px 6px rgba(15, 23, 42, 0.06);
+  --shadow-lg: 0 28px 70px rgba(15, 23, 42, 0.22), 0 4px 14px rgba(15, 23, 42, 0.08);
+
+  --os-ring: 0 0 0 3px rgba(52, 81, 209, 0.16);
+  --os-selection: rgba(52, 81, 209, 0.18);
+  --os-scrim: rgba(15, 23, 42, 0.32);
+  --os-hover-tint: rgba(15, 23, 42, 0.05);
+}
+
+/* ---------- 1.2 Tokens (night: follows the dark data-themes) ---------- */
+html[data-design='study-os']:is([data-theme='ink-scroll'], [data-theme='mono-dark'], [data-theme='warm-night']) {
+  color-scheme: dark;
+
+  --bg-desk: #0e1015;
+  --bg-rail: #13161c;
+  --bg-surface: #171a21;
+  --bg-paper-warm: #13161c;
+  --bg-subtle: #1f232c;
+  --bg-stage: #15181e;
+  --bg-hover: #262b36;
+  --bg-eq: #1b1f28;
+  --bg-quote: #1b1f28;
+  --bg-card-done: #161920;
+  --bg-float: rgba(23, 26, 33, 0.96);
+
+  --border: rgba(226, 232, 240, 0.09);
+  --border-strong: rgba(226, 232, 240, 0.19);
+  --hairline: #262b35;
+  --paper-rule-line: #262b35;
+  --paper-rule-strong: #353b47;
+
+  --ink-navy: #f8fafc;
+  --ink-heading: #f1f4f9;
+  --ink-main: #dfe4ec;
+  --ink-secondary: #b2bbc8;
+  --ink-muted: #939cab;
+
+  --accent: #8aa0f6;
+  --accent-hover: #a2b3f8;
+  --accent-fg: #0b1020;
+  --accent-soft: rgba(138, 160, 246, 0.15);
+
+  --slate: #8aa0f6;
+  --slate-soft: rgba(138, 160, 246, 0.13);
+  --teal: #a6b1e6;
+  --teal-soft: rgba(166, 177, 230, 0.13);
+  --ochre: #f0a65f;
+  --ochre-soft: rgba(240, 166, 95, 0.14);
+  --plum: #b9a4f2;
+  --plum-soft: rgba(185, 164, 242, 0.13);
+  --graph-edge: #4d5565;
+  --focus-ring: #8aa0f6;
+  --danger: #f47c7c;
+
+  --shadow-sheet: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-card-hover: 0 6px 18px rgba(0, 0, 0, 0.4);
+  --shadow-float: 0 14px 36px rgba(0, 0, 0, 0.55);
+  --shadow-lg: 0 28px 70px rgba(0, 0, 0, 0.66);
+
+  --os-ring: 0 0 0 3px rgba(138, 160, 246, 0.22);
+  --os-selection: rgba(138, 160, 246, 0.3);
+  --os-scrim: rgba(0, 0, 0, 0.5);
+  --os-hover-tint: rgba(255, 255, 255, 0.06);
+}
+
+html[data-design='study-os'] ::selection {
+  background: var(--os-selection);
+  color: var(--ink-navy);
+}
+
+html[data-design='study-os'] body,
+html[data-design='study-os'] #root {
+  font-size: 14px;
+  letter-spacing: 0;
+}
+
+/* ---------- 1.3 Shell: white rail + app bar + floating panes ---------- */
+html[data-design='study-os'] .icon-rail {
+  width: 62px;
+  padding: 14px 0 16px;
+  background: var(--bg-rail);
+  border-right: 1px solid var(--hairline);
+}
+
+html[data-design='study-os'] .rail-top,
+html[data-design='study-os'] .rail-bottom {
+  gap: 8px;
+}
+
+html[data-design='study-os'] .rail-brand {
+  width: 38px;
+  height: 38px;
+  margin-bottom: 12px;
+  border-radius: 12px;
+  background: var(--accent);
+  color: var(--accent-fg);
+  font-family: var(--font-heading);
+  font-size: 19px;
+  font-weight: 600;
+  box-shadow: 0 6px 14px -4px rgba(52, 81, 209, 0.45);
+}
+
+html[data-design='study-os'] .rail-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  color: var(--ink-muted);
+}
+
+html[data-design='study-os'] .rail-btn:hover {
+  background: var(--bg-hover);
+  color: var(--ink-heading);
+}
+
+html[data-design='study-os'] .rail-btn.active {
+  background: var(--accent-soft);
+  color: var(--accent);
+  box-shadow: none;
+}
+
+html[data-design='study-os'] .rail-btn.active::before {
+  content: '';
+  position: absolute;
+  left: -10px;
+  top: 11px;
+  bottom: 11px;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: var(--accent);
+}
+
+html[data-design='study-os'] .rail-dot {
+  top: 9px;
+  right: 9px;
+  background: var(--accent);
+}
+
+html[data-design='study-os'] .drawer-scrim {
+  left: 62px;
+  background: var(--os-scrim);
+  backdrop-filter: blur(3px);
+}
+
+html[data-design='study-os'] .drawer-panel {
+  top: 12px;
+  bottom: 12px;
+  left: 72px;
+  width: 308px;
+  border-radius: 20px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-lg);
+}
+
+html[data-design='study-os'] .studio-header {
+  height: 58px;
+  padding: 0 20px 0 24px;
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--hairline);
+}
+
+html[data-design='study-os'] .header-title-input {
+  font-family: var(--font-heading);
+  font-size: 15.5px;
+  font-weight: 650;
+  letter-spacing: -0.005em;
+  color: var(--ink-heading);
+  border-radius: 9px;
+}
+
+html[data-design='study-os'] .header-sep {
+  opacity: 0.35;
+}
+
+html[data-design='study-os'] .header-sub-input {
+  font-size: 13px;
+  color: var(--ink-muted);
+  border-radius: 9px;
+}
+
+html[data-design='study-os'] .header-title-input:hover,
+html[data-design='study-os'] .header-sub-input:hover {
+  background: var(--bg-subtle);
+}
+
+html[data-design='study-os'] .header-title-input:focus,
+html[data-design='study-os'] .header-sub-input:focus {
+  background: var(--bg-surface);
+  border-color: var(--accent);
+  box-shadow: var(--os-ring);
+}
+
+html[data-design='study-os'] .header-tools {
+  gap: 2px;
+}
+
+html[data-design='study-os'] .tool-btn {
+  padding: 7px 11px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-secondary);
+}
+
+html[data-design='study-os'] .tool-btn:hover {
+  background: var(--bg-hover);
+  color: var(--ink-heading);
+}
+
+html[data-design='study-os'] .tool-btn.active {
+  background: var(--accent-soft);
+  color: var(--accent);
+  box-shadow: none;
+}
+
+html[data-design='study-os'] .header-cmd-btn {
+  margin-left: 8px;
+  padding: 7px 8px 7px 13px;
+  border-radius: 11px;
+  border: none;
+  background: var(--accent);
+  color: var(--accent-fg);
+  font-size: 12.5px;
+  box-shadow: 0 4px 12px -4px rgba(52, 81, 209, 0.5);
+}
+
+html[data-design='study-os'] .header-cmd-btn:hover {
+  background: var(--accent-hover);
+  border-color: transparent;
+}
+
+html[data-design='study-os'] .header-cmd-btn kbd {
+  background: rgba(255, 255, 255, 0.18);
+  color: inherit;
+  border-radius: 6px;
+  padding: 1px 6px;
+}
+
+html[data-design='study-os'] .header-select {
+  border-radius: 9px;
+}
+
+html[data-design='study-os'] .dual-stage {
+  padding: 16px 16px 16px;
+}
+
+html[data-design='study-os'] .paper-stage {
+  border-radius: var(--radius-sheet);
+  border: 1px solid var(--border);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-sheet);
+  padding: 46px 60px 96px;
+}
+
+html[data-design='study-os'] .stage-resizer {
+  width: 14px;
+}
+
+html[data-design='study-os'] .stage-resizer-pill {
+  width: 4px;
+  border-radius: 999px;
+  opacity: 0;
+}
+
+html[data-design='study-os'] .stage-resizer:hover .stage-resizer-pill,
+html[data-design='study-os'] .stage-resizer.active .stage-resizer-pill {
+  opacity: 1;
+  background: var(--accent);
+}
+
+html[data-design='study-os'] .companion-card {
+  border-radius: var(--radius-sheet);
+  border: 1px solid var(--border);
+  background: var(--bg-paper-warm);
+  box-shadow: var(--shadow-sheet);
+}
+
+/* Segmented pill tabs instead of underline tabs */
+html[data-design='study-os'] .companion-tabbar {
+  margin: 0;
+  padding: 10px 12px;
+  gap: 8px;
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--hairline);
+}
+
+html[data-design='study-os'] .underline-tabs {
+  gap: 2px;
+  padding: 3px;
+  border-radius: 12px;
+  background: var(--bg-subtle);
+}
+
+html[data-design='study-os'] .u-tab {
+  padding: 6px 13px;
+  border-bottom: none;
+  border-radius: 9px;
+  font-size: 13px;
+  color: var(--ink-secondary);
+}
+
+html[data-design='study-os'] .u-tab:hover {
+  color: var(--ink-heading);
+}
+
+html[data-design='study-os'] .u-tab.active {
+  background: var(--bg-surface);
+  color: var(--ink-heading);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08), 0 0 0 1px var(--border);
+}
+
+html[data-design='study-os'] .u-count {
+  font-family: var(--font-ui);
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  opacity: 1;
+}
+
+html[data-design='study-os'] .u-tab.active .u-count {
+  color: var(--accent);
+}
+
+html[data-design='study-os'] .mini-text-btn {
+  border-radius: 9px;
+  padding: 5px 9px;
+  color: var(--ink-secondary);
+}
+
+html[data-design='study-os'] .mini-text-btn:hover,
+html[data-design='study-os'] .mini-text-btn.active {
+  background: var(--bg-hover);
+  color: var(--ink-heading);
+}
+
+html[data-design='study-os'] .companion-scroll {
+  padding: 20px 20px 72px;
+}
+
+/* ---------- 1.4 Lecture sheet typography ---------- */
+html[data-design='study-os'] .manuscript-sheet {
+  max-width: 700px;
+}
+
+html[data-design='study-os'] .sheet-eyebrow {
+  font-size: 12.5px;
+  color: var(--ink-muted);
+  letter-spacing: 0;
+  padding-bottom: 14px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+html[data-design='study-os'] .math-markdown {
+  font-family: var(--font-reading);
+  letter-spacing: 0.01em;
+  color: var(--ink-main);
+}
+
+html[data-design='study-os'] .math-markdown h1 {
+  font-family: var(--font-heading);
+  font-size: 1.72em;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.32;
+  margin: 0 0 22px;
+  padding: 0;
+  border: none;
+}
+
+html[data-design='study-os'] .math-markdown h2 {
+  font-family: var(--font-heading);
+  font-size: 1.28em;
+  font-weight: 650;
+  letter-spacing: -0.008em;
+  line-height: 1.4;
+  margin: 44px 0 14px;
+  padding: 0 0 0 14px;
+  border: none;
+  background: linear-gradient(var(--accent), var(--accent)) left 0.28em / 4px 1em no-repeat;
+}
+
+html[data-design='study-os'] .math-markdown h3,
+html[data-design='study-os'] .math-markdown h4 {
+  font-family: var(--font-heading);
+  font-size: 1.08em;
+  font-weight: 650;
+  letter-spacing: 0;
+}
+
+html[data-design='study-os'] .math-markdown h3.example-heading {
+  border-top: 1px solid var(--hairline);
+  padding-top: 18px;
+}
+
+html[data-design='study-os'] .math-markdown strong {
+  font-weight: 650;
+  color: var(--ink-heading);
+}
+
+html[data-design='study-os'] .math-markdown blockquote {
+  margin: 22px 0;
+  padding: 14px 18px 14px 20px;
+  background: var(--bg-quote);
+  border: 1px solid var(--hairline);
+  border-radius: 14px;
+  box-shadow: inset 3px 0 0 var(--border-strong);
+  color: var(--ink-secondary);
+}
+
+html[data-design='study-os'] .math-markdown blockquote.callout-preface {
+  padding: 16px 20px;
+  background: var(--bg-paper-warm);
+  border: 1px solid var(--hairline);
+  border-radius: 14px;
+  box-shadow: none;
+  color: var(--ink-secondary);
+}
+
+html[data-design='study-os'] .math-markdown blockquote.callout-principle {
+  background: var(--accent-soft);
+  border-color: transparent;
+  box-shadow: inset 3px 0 0 var(--accent);
+  color: var(--ink-main);
+}
+
+html[data-design='study-os'] .math-markdown blockquote.callout-warning {
+  background: var(--ochre-soft);
+  border-color: transparent;
+  box-shadow: inset 3px 0 0 var(--ochre);
+  color: var(--ink-main);
+}
+
+html[data-design='study-os'] .callout-kicker {
+  font-family: var(--font-ui);
+  font-size: 11.5px;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+  color: var(--accent);
+}
+
+html[data-design='study-os'] .callout-warning .callout-kicker {
+  color: var(--ochre);
+}
+
+html[data-design='study-os'] .md-table-wrap {
+  border: 1px solid var(--hairline);
+  border-radius: 14px;
+  background: var(--bg-surface);
+}
+
+html[data-design='study-os'] .math-markdown table {
+  border: none;
+  font-family: var(--font-ui);
+}
+
+html[data-design='study-os'] .math-markdown th {
+  background: var(--bg-paper-warm);
+  border-bottom: 1px solid var(--hairline);
+  font-weight: 650;
+  font-size: 0.95em;
+  color: var(--ink-heading);
+}
+
+html[data-design='study-os'] .math-markdown th,
+html[data-design='study-os'] .math-markdown td {
+  padding: 12px 14px;
+}
+
+html[data-design='study-os'] .math-markdown hr {
+  border-top-color: var(--hairline);
+}
+
+html[data-design='study-os'] .math-markdown code {
+  border-radius: 6px;
+  background: var(--bg-subtle);
+}
+
+html[data-design='study-os'] .math-markdown .katex-display {
+  margin: 20px 0;
+  padding: 16px 20px;
+  background: var(--bg-eq);
+  border: 1px solid var(--hairline);
+  border-radius: 14px;
+}
+
+/* ---------- 1.5 Section progress strip / chips / footer ---------- */
+html[data-design='study-os'] .section-progress-strip {
+  padding: 12px 14px;
+  border-radius: 16px;
+  border: 1px solid var(--hairline);
+  background: var(--bg-paper-warm);
+}
+
+html[data-design='study-os'] .sec-strip-title {
+  color: var(--ink-heading);
+  font-weight: 650;
+}
+
+html[data-design='study-os'] .sec-chip {
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg-surface);
+  color: var(--ink-secondary);
+  font-size: 12.5px;
+}
+
+html[data-design='study-os'] .sec-chip:hover {
+  border-color: var(--border-strong);
+}
+
+html[data-design='study-os'] .sec-chip.is-learning,
+html[data-design='study-os'] .sec-chip.is-current-sec,
+html[data-design='study-os'] .sec-chip.is-bookend.is-current-sec {
+  background: var(--accent);
+  border-color: var(--accent);
+  border-style: solid;
+  color: var(--accent-fg);
+  font-weight: 600;
+}
+
+html[data-design='study-os'] .sec-chip.is-learning .sec-status-toggle,
+html[data-design='study-os'] .sec-chip.is-current-sec .sec-status-toggle {
+  border-color: var(--accent-fg);
+}
+
+html[data-design='study-os'] .sec-chip.is-current-sec .sec-chip-drill-badge,
+html[data-design='study-os'] .sec-chip.is-learning .sec-chip-drill-badge {
+  background: rgba(255, 255, 255, 0.2);
+  color: inherit;
+}
+
+html[data-design='study-os'] .sec-chip.is-bookend {
+  border-style: solid;
+  background: var(--bg-surface);
+}
+
+html[data-design='study-os'] .sec-chip-drill-badge {
+  border-radius: 999px;
+  padding: 0 6px;
+}
+
+html[data-design='study-os'] .sec-progress-track {
+  height: 4px;
+}
+
+html[data-design='study-os'] .section-focus-footer {
+  border-top: 1px solid var(--hairline);
+}
+
+/* ---------- 1.6 Buttons, pills, chips ---------- */
+html[data-design='study-os'] .btn {
+  border-radius: 10px;
+  border-color: var(--border-strong);
+  font-weight: 550;
+  padding: 7px 14px;
+}
+
+html[data-design='study-os'] .btn:hover:not(:disabled) {
+  background: var(--bg-subtle);
+}
+
+html[data-design='study-os'] .btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-fg);
+}
+
+html[data-design='study-os'] .btn-primary:hover:not(:disabled) {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+html[data-design='study-os'] .btn-xs {
+  border-radius: 8px;
+}
+
+html[data-design='study-os'] .icon-btn,
+html[data-design='study-os'] .icon-btn-tiny {
+  border-radius: 9px;
+}
+
+html[data-design='study-os'] .icon-btn-tiny:hover {
+  background: var(--bg-hover);
+}
+
+html[data-design='study-os'] .focus-dec-btn,
+html[data-design='study-os'] .focus-nav-btn {
+  border-radius: 10px;
+}
+
+html[data-design='study-os'] .focus-dot {
+  border-radius: 8px;
+}
+
+html[data-design='study-os'] .drill-mode-segmented,
+html[data-design='study-os'] .lh-segmented,
+html[data-design='study-os'] .model-menu-tabs,
+html[data-design='study-os'] .model-effort-row {
+  border-radius: 11px;
+  border: none;
+  background: var(--bg-subtle);
+}
+
+html[data-design='study-os'] .drill-mode-btn,
+html[data-design='study-os'] .lh-segmented button,
+html[data-design='study-os'] .model-menu-tabs button {
+  border-radius: 8px;
+}
+
+html[data-design='study-os'] .tier-tab {
+  border-radius: 999px;
+  padding: 5px 12px;
+  color: var(--ink-secondary);
+}
+
+html[data-design='study-os'] .tier-tab.active {
+  background: var(--ink-heading);
+  color: var(--bg-surface);
+  box-shadow: none;
+}
+
+html[data-design='study-os'] .tier-tab.active .tier-count {
+  opacity: 0.8;
+}
+
+html[data-design='study-os'] .status-pill,
+html[data-design='study-os'] .spoiler-toggle,
+html[data-design='study-os'] .prob-ask-btn,
+html[data-design='study-os'] .tutor-cmd-chip,
+html[data-design='study-os'] .mastery-pill,
+html[data-design='study-os'] .review-chip {
+  border-radius: 999px;
+}
+
+html[data-design='study-os'] .status-pill {
+  padding: 3px 10px;
+}
+
+html[data-design='study-os'] .spoiler-toggle:hover,
+html[data-design='study-os'] .spoiler-toggle.open {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+html[data-design='study-os'] .spoiler-box {
+  border-radius: 12px;
+}
+
+html[data-design='study-os'] .prob-check-strip {
+  border-radius: 12px;
+  border-color: transparent;
+}
+
+/* ---------- 1.7 Right pane cards ---------- */
+html[data-design='study-os'] .study-section-head {
+  border-bottom: none;
+  padding-bottom: 2px;
+}
+
+html[data-design='study-os'] .study-section-head h4,
+html[data-design='study-os'] .fig-tag {
+  font-family: var(--font-heading);
+  font-size: 15px;
+  font-weight: 650;
+  letter-spacing: -0.005em;
+}
+
+html[data-design='study-os'] .paper-figure-topbar {
+  border-bottom: none;
+}
+
+html[data-design='study-os'] .prob-card,
+html[data-design='study-os'] .pitfall-card {
+  border-radius: var(--radius-card);
+  border: 1px solid var(--border);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-card);
+  padding: 16px 18px;
+}
+
+html[data-design='study-os'] .prob-card:hover,
+html[data-design='study-os'] .pitfall-card:hover {
+  box-shadow: var(--shadow-card-hover);
+}
+
+html[data-design='study-os'] .prob-label {
+  font-family: var(--font-heading);
+  font-size: 14px;
+  font-weight: 650;
+}
+
+html[data-design='study-os'] .fig-canvas {
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  box-shadow: none;
+}
+
+html[data-design='study-os'] .fig-node {
+  border-radius: 12px;
+}
+
+html[data-design='study-os'] .raw-blueprint-wrap,
+html[data-design='study-os'] .raw-bp-actionbar,
+html[data-design='study-os'] .timer-strip,
+html[data-design='study-os'] .focus-nav-bar,
+html[data-design='study-os'] .inline-grade-panel,
+html[data-design='study-os'] .drill-done-banner,
+html[data-design='study-os'] .fallback-notice,
+html[data-design='study-os'] .prefetch-strip,
+html[data-design='study-os'] .section-wrapup-card {
+  border-radius: 14px;
+}
+
+html[data-design='study-os'] .wrapup-checklist {
+  border-radius: 10px;
+}
+
+html[data-design='study-os'] .overview-sources-disclosure {
+  border-radius: 14px;
+}
+
+/* ---------- 1.8 Tutor (Atri) pane ---------- */
+html[data-design='study-os'] .tutor-shell {
+  background: var(--bg-surface);
+}
+
+html[data-design='study-os'] .tutor-topbar {
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--hairline);
+  padding: 10px 16px;
+}
+
+html[data-design='study-os'] .tutor-mini-btn {
+  border-radius: 9px;
+  padding: 4px 10px;
+  background: var(--bg-surface);
+}
+
+html[data-design='study-os'] .paired-drill-strip {
+  background: var(--bg-surface);
+}
+
+html[data-design='study-os'] .tutor-msg-bubble {
+  border-radius: 16px;
+  padding: 12px 15px;
+}
+
+html[data-design='study-os'] .tutor-msg-user .tutor-msg-bubble {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-fg);
+  border-bottom-right-radius: 5px;
+}
+
+html[data-design='study-os'] .tutor-msg-user .tutor-msg-bubble .math-markdown,
+html[data-design='study-os'] .tutor-msg-user .tutor-msg-bubble .math-markdown strong {
+  color: inherit;
+}
+
+html[data-design='study-os'] .tutor-msg-assistant .tutor-msg-bubble {
+  background: var(--bg-paper-warm);
+  border: 1px solid var(--hairline);
+  box-shadow: none;
+  border-bottom-left-radius: 5px;
+}
+
+html[data-design='study-os'] .tutor-starter-btn {
+  border-radius: 12px;
+}
+
+html[data-design='study-os'] .tutor-composer-dock {
+  background: var(--bg-surface);
+  border-top: 1px solid var(--hairline);
+}
+
+html[data-design='study-os'] .tutor-input-box {
+  border-radius: 16px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+}
+
+html[data-design='study-os'] .tutor-input-box:focus-within {
+  border-color: var(--accent);
+  box-shadow: var(--os-ring);
+}
+
+html[data-design='study-os'] .tutor-send-btn {
+  border-radius: 10px;
+}
+
+html[data-design='study-os'] .tutor-cam-btn,
+html[data-design='study-os'] .tutor-upload-btn {
+  border-radius: 9px;
+}
+
+html[data-design='study-os'] .tutor-cmd-chip {
+  background: var(--bg-surface);
+}
+
+/* ---------- 1.9 Sidebar ---------- */
+html[data-design='study-os'] .left-sidebar {
+  background: var(--bg-surface);
+}
+
+html[data-design='study-os'] .sidebar-top-bar {
+  padding: 12px 12px 10px 14px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+html[data-design='study-os'] .sidebar-tabs {
+  gap: 2px;
+  padding: 3px;
+  border-radius: 11px;
+  background: var(--bg-subtle);
+}
+
+html[data-design='study-os'] .sidebar-tab {
+  padding: 5px 12px;
+  border-bottom: none;
+  border-radius: 8px;
+  font-size: 12.5px;
+  color: var(--ink-secondary);
+}
+
+html[data-design='study-os'] .sidebar-tab.active {
+  background: var(--bg-surface);
+  color: var(--ink-heading);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08), 0 0 0 1px var(--border);
+}
+
+html[data-design='study-os'] .chapter-list {
+  padding: 10px 10px 12px;
+}
+
+html[data-design='study-os'] .chapter-card {
+  border-radius: 12px;
+}
+
+html[data-design='study-os'] .chapter-card:hover {
+  background: var(--bg-subtle);
+}
+
+html[data-design='study-os'] .chapter-card.active {
+  background: var(--accent-soft);
+  box-shadow: none;
+}
+
+html[data-design='study-os'] .chapter-title {
+  font-family: var(--font-heading);
+  font-weight: 650;
+}
+
+html[data-design='study-os'] .unit-group-head {
+  border-radius: 10px;
+  padding: 8px 10px;
+  font-size: 12.5px;
+  font-weight: 650;
+}
+
+html[data-design='study-os'] .unit-group-items {
+  border-left-color: var(--hairline);
+  margin-left: 12px;
+}
+
+html[data-design='study-os'] .unit-section-row {
+  border-radius: 10px;
+  padding: 7px 9px;
+}
+
+html[data-design='study-os'] .unit-section-row:hover {
+  background: var(--bg-subtle);
+}
+
+html[data-design='study-os'] .unit-section-row.active {
+  background: var(--accent-soft);
+  border-color: transparent;
+  box-shadow: none;
+}
+
+html[data-design='study-os'] .unit-section-row.active .unit-sec-title {
+  color: var(--accent);
+}
+
+html[data-design='study-os'] .unit-section-row.is-plan {
+  border-style: solid;
+  border-color: transparent;
+}
+
+html[data-design='study-os'] .unit-section-row.is-plan .unit-sec-title {
+  color: var(--ink-muted);
+}
+
+html[data-design='study-os'] .unit-badge {
+  border-radius: 999px;
+  padding: 0 7px;
+}
+
+html[data-design='study-os'] .search-input-wrap {
+  border-radius: 10px;
+}
+
+html[data-design='study-os'] .search-input-wrap:focus-within {
+  border-color: var(--accent);
+  box-shadow: var(--os-ring);
+}
+
+html[data-design='study-os'] .tree-row {
+  border-radius: 8px;
+}
+
+html[data-design='study-os'] .tree-row:hover {
+  background: var(--bg-subtle);
+}
+
+html[data-design='study-os'] .sidebar-new-btn {
+  border-radius: 11px;
+  border-style: dashed;
+}
+
+html[data-design='study-os'] .sidebar-new-btn:hover {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+  box-shadow: none;
+}
+
+/* ---------- 1.10 Popovers, palette, modals ---------- */
+html[data-design='study-os'] .floating-menu {
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-float);
+}
+
+html[data-design='study-os'] .appearance-menu {
+  padding: 14px;
+  gap: 14px;
+}
+
+html[data-design='study-os'] .menu-caption {
+  font-size: 11.5px;
+  font-weight: 650;
+  color: var(--ink-muted);
+}
+
+html[data-design='study-os'] .menu-item {
+  border-radius: 9px;
+}
+
+html[data-design='study-os'] .menu-item:hover {
+  background: var(--bg-hover);
+}
+
+html[data-design='study-os'] .theme-option,
+html[data-design='study-os'] .appearance-preset,
+html[data-design='study-os'] .font-option {
+  border-radius: 11px;
+}
+
+html[data-design='study-os'] .theme-option {
+  background: var(--bg-surface);
+}
+
+html[data-design='study-os'] .theme-option.active,
+html[data-design='study-os'] .font-option.active,
+html[data-design='study-os'] .appearance-preset.active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  box-shadow: none;
+}
+
+html[data-design='study-os'] .stepper-btn {
+  border-radius: 9px;
+}
+
+html[data-design='study-os'] .cmd-backdrop,
+html[data-design='study-os'] .modal-backdrop {
+  background: var(--os-scrim);
+  backdrop-filter: blur(6px);
+}
+
+html[data-design='study-os'] .cmd-dialog {
+  border-radius: 22px;
+  border: 1px solid var(--border);
+}
+
+html[data-design='study-os'] .cmd-head {
+  padding: 4px 14px 0 20px;
+}
+
+html[data-design='study-os'] .cmd-tab.active,
+html[data-design='study-os'] .modal-tabs button.active {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+html[data-design='study-os'] .cmd-input-wrap,
+html[data-design='study-os'] .cmd-pipeline-box {
+  background: var(--bg-surface);
+}
+
+html[data-design='study-os'] .cmd-pipeline-box {
+  padding: 14px 20px;
+}
+
+html[data-design='study-os'] .cmd-pipe-step {
+  border-radius: 14px;
+  padding: 12px 13px;
+  background: var(--bg-surface);
+}
+
+html[data-design='study-os'] .cmd-pipe-step:hover:not(:disabled) {
+  transform: none;
+  box-shadow: var(--os-ring);
+}
+
+html[data-design='study-os'] .cmd-pipe-num {
+  width: 20px;
+  height: 20px;
+  border-radius: 7px;
+  font-size: 11px;
+}
+
+html[data-design='study-os'] .cmd-pipe-engine,
+html[data-design='study-os'] .cmd-kbd,
+html[data-design='study-os'] .cmd-file-tag {
+  border-radius: 999px;
+}
+
+html[data-design='study-os'] .cmd-mode-btn {
+  border-radius: 9px;
+}
+
+html[data-design='study-os'] .cmd-action-item {
+  border-radius: 11px;
+}
+
+html[data-design='study-os'] .cmd-action-item:hover:not(:disabled) {
+  background: var(--accent-soft);
+}
+
+html[data-design='study-os'] .cmd-footer-meta,
+html[data-design='study-os'] .modal-footer {
+  background: var(--bg-paper-warm);
+}
+
+html[data-design='study-os'] .modal-card {
+  border-radius: 22px;
+  border: 1px solid var(--border);
+}
+
+html[data-design='study-os'] .modal-header {
+  padding: 18px 22px;
+}
+
+html[data-design='study-os'] .modal-header h3 {
+  font-family: var(--font-heading);
+  font-size: 17px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  color: var(--ink-heading);
+}
+
+html[data-design='study-os'] .modal-body {
+  padding: 18px 22px;
+}
+
+html[data-design='study-os'] .modal-tabs {
+  background: var(--bg-surface);
+}
+
+html[data-design='study-os'] .floating-cmd-btn {
+  border-radius: 999px;
+  padding: 9px 15px;
+}
+
+html[data-design='study-os'] .floating-status-pill {
+  border-radius: 999px;
+}
+
+html[data-design='study-os'] .toast,
+html[data-design='study-os'] .engine-error,
+html[data-design='study-os'] .selection-popover {
+  border-radius: 14px;
+}
+
+/* ---------- 1.11 Today panel ---------- */
+html[data-design='study-os'] .today-h {
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+  color: var(--ink-muted);
+}
+
+html[data-design='study-os'] .today-hero {
+  gap: 14px;
+}
+
+html[data-design='study-os'] .today-countdown {
+  border-radius: 18px;
+  background: var(--accent);
+  color: var(--accent-fg);
+  box-shadow: 0 10px 24px -10px rgba(52, 81, 209, 0.6);
+}
+
+html[data-design='study-os'] .today-countdown-num {
+  font-family: var(--font-heading);
+  font-size: 46px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+html[data-design='study-os'] .today-exam-input input {
+  border-radius: 8px;
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+html[data-design='study-os'] .today-steps {
+  gap: 8px;
+}
+
+html[data-design='study-os'] .today-step {
+  border-radius: 14px;
+  padding: 12px 14px;
+  border-color: var(--border);
+}
+
+html[data-design='study-os'] .today-step:hover:not(:disabled) {
+  background: var(--bg-subtle);
+}
+
+html[data-design='study-os'] .today-step.is-urgent {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+html[data-design='study-os'] .today-step-no {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  font-size: 12.5px;
+}
+
+html[data-design='study-os'] .today-chapter {
+  border-radius: 10px;
+}
+
+html[data-design='study-os'] .today-bar {
+  height: 8px;
+  border-radius: 999px;
+}
+
+html[data-design='study-os'] .today-bar > span {
+  border-radius: 999px;
+}
+
+/* ---------- 1.12 Empty-section onboarding ---------- */
+html[data-design='study-os'] .chapter-onboarding {
+  margin-top: 28px;
+  padding: 32px 30px 30px;
+  border-radius: 20px;
+  border: 1px solid var(--hairline);
+  background: var(--bg-paper-warm);
+  gap: 16px;
+}
+
+html[data-design='study-os'] .onboard-kicker {
+  align-self: flex-start;
+  padding: 3px 11px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+html[data-design='study-os'] .chapter-onboarding h2 {
+  font-family: var(--font-heading);
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+html[data-design='study-os'] .chapter-onboarding p {
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+html[data-design='study-os'] .chapter-onboarding .onboard-next-hint {
+  border-left: none;
+  border-radius: 12px;
+  padding: 10px 14px;
+  background: var(--bg-surface);
+  border: 1px solid var(--accent);
+}
+
+html[data-design='study-os'] .chapter-onboarding .cmd-pipe-step.is-next {
+  box-shadow: var(--os-ring);
+}
+
+/* ---------- 1.13 Chapter overview + generation job strip (coordinator classes) ---------- */
+html[data-design='study-os'] .unit-overview {
+  font-family: var(--font-ui);
+  color: var(--ink-main);
+}
+
+html[data-design='study-os'] .unit-ov-head {
+  border-bottom: 1px solid var(--hairline);
+}
+
+html[data-design='study-os'] .unit-ov-head h1,
+html[data-design='study-os'] .unit-ov-head h2 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink-heading);
+}
+
+html[data-design='study-os'] .unit-ov-map {
+  border-radius: 18px;
+  background: var(--bg-paper-warm);
+  border: 1px solid var(--hairline);
+}
+
+html[data-design='study-os'] .unit-ov-node {
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--bg-surface);
+  color: var(--ink-main);
+  box-shadow: var(--shadow-card);
+  transition: box-shadow var(--dur-fast), border-color var(--dur-fast), background var(--dur-fast);
+}
+
+html[data-design='study-os'] .unit-ov-node:hover {
+  box-shadow: var(--shadow-card-hover);
+}
+
+html[data-design='study-os'] .unit-ov-node.is-done {
+  background: var(--bg-card-done);
+  border-color: var(--border);
+  color: var(--ink-secondary);
+}
+
+html[data-design='study-os'] .unit-ov-node.is-current {
+  border-color: var(--accent);
+  box-shadow: var(--os-ring);
+}
+
+html[data-design='study-os'] .unit-ov-node.is-generating {
+  border-color: var(--accent);
+  border-style: dashed;
+  background: var(--accent-soft);
+}
+
+html[data-design='study-os'] .unit-ov-node.is-error {
+  border-color: var(--danger);
+  background: var(--ochre-soft);
+}
+
+html[data-design='study-os'] .unit-ov-note {
+  border-radius: 12px;
+  background: var(--bg-subtle);
+  color: var(--ink-secondary);
+}
+
+html[data-design='study-os'] .gen-job-strip {
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--bg-surface);
+  color: var(--ink-secondary);
+  box-shadow: var(--shadow-card);
+}
+
+html[data-design='study-os'] .gen-job-strip.is-running {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--ink-main);
+}
+
+html[data-design='study-os'] .gen-job-strip.is-error {
+  border-color: var(--danger);
+  background: var(--ochre-soft);
+  color: var(--ink-main);
+}
+
+html[data-design='study-os'] .gen-job-strip.is-done {
+  background: var(--bg-paper-warm);
+  color: var(--ink-secondary);
+}
+
+/* ==========================================================================
+   3. Responsive tuning for study-os
+   ========================================================================== */
+@media (max-width: 1180px) {
+  html[data-design='study-os'] .paper-stage {
+    padding: 34px 36px 72px;
+  }
+
+}
+
+@media (max-width: 920px) {
+  html[data-design='study-os'] .dual-stage {
+    padding: 0 12px 12px;
+  }
+
+  html[data-design='study-os'] .mobile-pane-switcher button {
+    border-radius: 11px;
+  }
+
+  html[data-design='study-os'] .mobile-pane-switcher button.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-fg);
+  }
+
+}
+
+/* ==========================================================================
+   4. New workflow components (materials modal, verify strip, header crumb,
+      split sidebar headers, design picker) tailored per design
+   ========================================================================== */
+
+/* ---- 4.1 study-os · 清简 ---- */
+html[data-design='study-os'] .header-unit-crumb {
+  border-radius: 999px;
+  border-color: var(--border);
+  background: var(--bg-subtle);
+  color: var(--ink-secondary);
+  font-weight: 550;
+}
+
+html[data-design='study-os'] .header-unit-crumb:hover,
+html[data-design='study-os'] .header-unit-crumb.is-active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+html[data-design='study-os'] .unit-group-head.is-split {
+  padding: 0;
+}
+
+html[data-design='study-os'] .unit-head-toggle,
+html[data-design='study-os'] .unit-head-open {
+  border-radius: 10px;
+}
+
+html[data-design='study-os'] .materials-action {
+  border-radius: 14px;
+  border-color: var(--border);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-card);
+}
+
+html[data-design='study-os'] .materials-action.is-primary {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+html[data-design='study-os'] .materials-action:hover:not(:disabled) {
+  box-shadow: var(--shadow-card-hover);
+}
+
+html[data-design='study-os'] .verify-strip {
+  border-radius: 14px;
+  border-color: var(--hairline);
+  background: var(--bg-paper-warm);
+}
+
+html[data-design='study-os'] .unit-ov-node-index {
+  border-radius: 10px;
+}
+
+html[data-design='study-os'] .design-card {
+  border-radius: 12px;
+}
+
+@media (max-width: 720px) {
+  html[data-design='study-os'] .studio-header {
+    height: auto;
+    min-height: 46px;
+    padding: 8px 12px;
+  }
+}

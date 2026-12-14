@@ -1,0 +1,90 @@
+{
+  "title": "关于原点对称的区间上，积分常数如何影响奇偶性？",
+  "caption": "左图中，竖直平移不改变关于纵轴的对称性。右图中，中心对称点为 (0, C)，仅 C = 0 时原函数为奇函数。",
+  "panels": [
+    {
+      "subtitle": "f(x) = 2x　→　F(x) = x² + C",
+      "domain": [
+        -2.1,
+        2.1
+      ],
+      "range": [
+        -1.4,
+        3.4
+      ],
+      "curves": [
+        {
+          "expr": "x^2 + 1",
+          "tone": "ochre",
+          "width": 2,
+          "label": "C = 1",
+          "labelAt": [
+            0.38,
+            2.55
+          ]
+        },
+        {
+          "expr": "x^2 - 0.8",
+          "tone": "ink",
+          "style": "dashed",
+          "width": 1.7,
+          "label": "C = −0.8",
+          "labelAt": [
+            1.09,
+            -0.65
+          ]
+        }
+      ]
+    },
+    {
+      "subtitle": "f(x) = x²　→　F(x) = x³/3 + C",
+      "domain": [
+        -2.1,
+        2.1
+      ],
+      "range": [
+        -2.4,
+        3.2
+      ],
+      "curves": [
+        {
+          "expr": "x^3/3",
+          "tone": "ochre",
+          "width": 2.2,
+          "label": "C=0（奇）",
+          "labelAt": [
+            0.45,
+            -0.8
+          ]
+        },
+        {
+          "expr": "x^3/3 + 1.2",
+          "tone": "danger",
+          "style": "dashed",
+          "width": 1.7,
+          "label": "C=1.2（非奇）",
+          "labelAt": [
+            -1.85,
+            1.55
+          ]
+        }
+      ],
+      "points": [
+        {
+          "x": 0,
+          "y": 0,
+          "tone": "ochre",
+          "label": "(0,0)",
+          "pos": "br"
+        },
+        {
+          "x": 0,
+          "y": 1.2,
+          "tone": "danger",
+          "label": "(0,C)",
+          "pos": "tl"
+        }
+      ]
+    }
+  ]
+}

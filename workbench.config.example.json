@@ -1,0 +1,16 @@
+{
+  "aiTransport": "api",
+  "port": 4178,
+  "codexApiProtocol": "responses",
+  "codexApiBaseUrl": "https://api.openai.com/v1",
+  "codexModel": "",
+  "codexApiKey": "",
+  "agyApiProtocol": "gemini",
+  "agyApiBaseUrl": "https://generativelanguage.googleapis.com/v1beta",
+  "agyModel": "",
+  "agyTutorModel": "",
+  "agyApiKey": "",
+  "atriEnabled": false,
+  "ownerProfileName": "管理员",
+  "chapterCapstone": true
+}

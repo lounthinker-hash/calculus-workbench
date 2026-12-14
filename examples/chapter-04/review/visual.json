@@ -1,0 +1,382 @@
+{
+  "sectionTitle": "第四章 不定积分 · 章末综合",
+  "goalTag": "独立选择积分方法",
+  "figureCaption": "Fig. 1 · 由题眼选第一步，根据新出现的乘积或分式继续计算，最后回到原变量验导。",
+  "sources": [
+    {
+      "category": "课本",
+      "ref": "同济《高等数学》第八版上册 总习题四",
+      "note": "按知识点对照教材，用求导检验所得的原函数。"
+    },
+    {
+      "category": "讲义资料",
+      "ref": "第四章 不定积分 · 章末综合",
+      "note": "由题眼选第一步，根据新出现的乘积或分式继续计算，最后回到原变量验导。"
+    }
+  ],
+  "graph": {
+    "layers": [
+      {
+        "id": "layer_1",
+        "label": "STAGE I · 题眼特征",
+        "tone": "slate",
+        "nodes": [
+          {
+            "id": "n1",
+            "title": "函数关系与点值",
+            "formula": "F'=f,\\quad f'(\\varphi(x))",
+            "cue": "辨认求导的自变量，标出已知点所在区间。",
+            "mastery": "new"
+          },
+          {
+            "id": "n2",
+            "title": "复合式旁有因子",
+            "formula": "w(x)h(g(x))",
+            "cue": "把外因子与内层导数逐项比对。",
+            "mastery": "new"
+          },
+          {
+            "id": "n3",
+            "title": "根式或三角式",
+            "formula": "\\sqrt{a^2-x^2},\\quad R(\\sin x,\\cos x)",
+            "cue": "先找可用的恒等式和微分因子。",
+            "mastery": "new"
+          },
+          {
+            "id": "n4",
+            "title": "两个函数相乘",
+            "formula": "P(x)e^{ax},\\quad e^{ax}\\cos bx",
+            "cue": "观察某一因子求导后会降次还是重现。",
+            "mastery": "new"
+          },
+          {
+            "id": "n5",
+            "title": "多项式相除",
+            "formula": "P(x)/Q(x)",
+            "cue": "圈出分母零点，比较次数，再看分子。",
+            "mastery": "new"
+          }
+        ]
+      },
+      {
+        "id": "layer_2",
+        "label": "STAGE II · 核心方法分流",
+        "tone": "teal",
+        "nodes": [
+          {
+            "id": "m1",
+            "title": "还原关系或直接积分",
+            "formula": "\\int F'(x)\\,\\mathrm dx=F(x)+C",
+            "cue": "还原自变量，或把恒等变形后的各项直接积分。",
+            "mastery": "new"
+          },
+          {
+            "id": "m2",
+            "title": "凑微分",
+            "formula": "u=g(x),\\quad \\mathrm du=g'(x)\\,\\mathrm dx",
+            "cue": "把常数和负号写在微分旁。",
+            "mastery": "new"
+          },
+          {
+            "id": "m3",
+            "title": "换元消根或有理化",
+            "formula": "x=\\psi(t),\\quad \\mathrm dx=\\psi'(t)\\,\\mathrm dt",
+            "cue": "按第二换元定理选单调可导且导数非零的一支，标出新变量范围。",
+            "mastery": "new"
+          },
+          {
+            "id": "m4",
+            "title": "分部积分",
+            "formula": "\\int u\\,\\mathrm dv=uv-\\int v\\,\\mathrm du",
+            "cue": "先求出 v，再检查余项能否降次、拆开或形成循环。",
+            "mastery": "new"
+          },
+          {
+            "id": "m5",
+            "title": "长除与部分分式",
+            "formula": "P=SQ+T",
+            "cue": "先除出商，再按分母的因式和重数设项。",
+            "mastery": "new"
+          }
+        ]
+      },
+      {
+        "id": "layer_3",
+        "label": "STAGE III · 跨法串联与收尾",
+        "tone": "ochre",
+        "nodes": [
+          {
+            "id": "s1",
+            "title": "新乘积降次或循环",
+            "formula": "I=A+kI\\quad(k\\ne1)",
+            "cue": "换元后留下乘积可接分部。原积分重现时，核对系数再移项。",
+            "mastery": "new"
+          },
+          {
+            "id": "s2",
+            "title": "余项化为有理式",
+            "formula": "N=\\lambda Q'+R",
+            "cue": "换元或分部后重新比较次数，提取对数项，再处理余项。",
+            "mastery": "new"
+          },
+          {
+            "id": "s3",
+            "title": "回代、定常数、验导",
+            "formula": "F'(x)=f(x),\\quad F(x_0)=y_0",
+            "cue": "回到原变量，在各定义区间验导，有初值再定常数。",
+            "mastery": "new"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "from": "n1",
+        "to": "m1",
+        "label": "还原导函数",
+        "style": "solid"
+      },
+      {
+        "from": "n2",
+        "to": "m2",
+        "label": "微分吻合",
+        "style": "solid"
+      },
+      {
+        "from": "n3",
+        "to": "m1",
+        "label": "恒等变形已足够",
+        "style": "dashed"
+      },
+      {
+        "from": "n3",
+        "to": "m2",
+        "label": "能留出微分",
+        "style": "solid"
+      },
+      {
+        "from": "n3",
+        "to": "m3",
+        "label": "仍有根式或三角分式",
+        "style": "solid"
+      },
+      {
+        "from": "n4",
+        "to": "m2",
+        "label": "恰好配成微分",
+        "style": "dashed"
+      },
+      {
+        "from": "n4",
+        "to": "m4",
+        "label": "降次或循环",
+        "style": "solid"
+      },
+      {
+        "from": "n5",
+        "to": "m2",
+        "label": "分子正比分母导数",
+        "style": "dashed"
+      },
+      {
+        "from": "n5",
+        "to": "m5",
+        "label": "整除或拆余项",
+        "style": "solid"
+      },
+      {
+        "from": "m1",
+        "to": "s3",
+        "label": "逐项积分或代初值",
+        "style": "solid"
+      },
+      {
+        "from": "m2",
+        "to": "s1",
+        "label": "留下乘积",
+        "style": "dashed"
+      },
+      {
+        "from": "m2",
+        "to": "s2",
+        "label": "得到分式",
+        "style": "dashed"
+      },
+      {
+        "from": "m2",
+        "to": "s3",
+        "label": "可直接查表",
+        "style": "solid"
+      },
+      {
+        "from": "m3",
+        "to": "s1",
+        "label": "消根后留下乘积",
+        "style": "dashed"
+      },
+      {
+        "from": "m3",
+        "to": "s2",
+        "label": "转成有理式",
+        "style": "solid"
+      },
+      {
+        "from": "m3",
+        "to": "s3",
+        "label": "积分后回代",
+        "style": "solid"
+      },
+      {
+        "from": "m4",
+        "to": "s1",
+        "label": "继续降次或移项",
+        "style": "solid"
+      },
+      {
+        "from": "m4",
+        "to": "s2",
+        "label": "余项是分式",
+        "style": "solid"
+      },
+      {
+        "from": "m5",
+        "to": "s2",
+        "label": "处理真分式余项",
+        "style": "solid"
+      },
+      {
+        "from": "m5",
+        "to": "s3",
+        "label": "逐项积分后验导",
+        "style": "solid"
+      }
+    ]
+  },
+  "problems": [
+    {
+      "id": "p1",
+      "label": "综合 #1",
+      "tier": "exam_hold",
+      "sectionHint": "§4.1 · 原函数的性质",
+      "source": "自拟练习",
+      "statement": "单选。连续函数 $f$ 在 $\\mathbb R$ 上满足 $f(-x)=f(x)$、$f(x+2)=f(x)$。已知 $F'=f$，$F(0)=1$，$F(2)=4$。哪一项必然对所有 $x$ 成立？\n\nA. $F(x+2)=F(x)$\n\nB. $F(-x)=-F(x)$\n\nC. $F(x+2)+F(-x)=5$\n\nD. $f(x)\\geq 0$",
+      "hint": "先对 $F(x+2)-F(x)$ 求导。",
+      "keySteps": "选 C。$F(x+2)-F(x)$ 的导数为零，代 $x=0$ 得常数 $3$。$F(x)+F(-x)$ 的导数也为零，代 $x=0$ 得常数 $2$。两式相加得 C。已知点值即排除 A、B。取 $F(x)=1+\\tfrac32x+\\tfrac2\\pi\\sin(\\pi x)$，其导数满足题设且 $f(1)=-\\tfrac12$，排除 D。",
+      "status": "todo"
+    },
+    {
+      "id": "p2",
+      "label": "综合 #2",
+      "tier": "exam_hold",
+      "sectionHint": "§4.2 · 三角函数的乘积",
+      "source": "参考 同济《高等数学》第八版上册 《总习题四》第 4 题（8）",
+      "statement": "求不定积分 $\\displaystyle\\int\\sin x\\sin 2x\\sin 3x\\,\\mathrm dx$。",
+      "hint": "先单看 $\\sin x\\sin 3x$。",
+      "keySteps": "由 $\\sin x\\sin 3x=\\tfrac12(\\cos 2x-\\cos 4x)$，再乘 $\\sin 2x$，被积函数化为 $\\tfrac14(\\sin 2x+\\sin 4x-\\sin 6x)$。逐项积分得 $-\\tfrac18\\cos 2x-\\tfrac1{16}\\cos 4x+\\tfrac1{24}\\cos 6x+C$。",
+      "status": "todo"
+    },
+    {
+      "id": "p3",
+      "label": "综合 #3",
+      "tier": "exam_hold",
+      "sectionHint": "§4.2、§4.4 · 分母的结构",
+      "source": "改编自 同济《高等数学》第八版上册 《总习题四》第 4 题（1）",
+      "statement": "求不定积分 $\\displaystyle\\int\\frac{e^{3x}+3}{(e^x-1)(e^x-e^{-x})}\\,\\mathrm dx$。",
+      "hint": "先把 $e^{-x}$ 写成 $e^x$ 的倒数。",
+      "keySteps": "令 $t=e^x$，原式为 $\\int\\frac{t^3+3}{(t-1)^2(t+1)}\\,\\mathrm dt$。长除、拆分得 $\\frac{t^3+3}{(t-1)^2(t+1)}=1+\\frac1{2(t+1)}+\\frac1{2(t-1)}+\\frac2{(t-1)^2}$。积分后回代得 $e^x+\\tfrac12\\ln|e^{2x}-1|-\\frac2{e^x-1}+C$。$x<0$ 与 $x>0$ 两侧的常数可独立取值。",
+      "status": "todo"
+    },
+    {
+      "id": "p4",
+      "label": "综合 #4",
+      "tier": "exam_hold",
+      "sectionHint": "§4.1、§4.2 · 自变量与初值",
+      "source": "改编自 同济《高等数学》第八版上册 《总习题四》第 2 题（1）",
+      "statement": "设可导函数 $f:\\mathbb R\\to\\mathbb R$ 满足 $f'(\\ln x)=\\frac{x^2}{1+x^2}$（$x>0$），且 $f(0)=1$。求 $f(x)$。",
+      "hint": "把导函数括号里的量记作 $t$。",
+      "keySteps": "令 $t=\\ln x$，得 $f'(t)=e^{2t}/(1+e^{2t})$，其中 $t$ 取遍 $\\mathbb R$。故 $f(t)=\\tfrac12\\ln(1+e^{2t})+C$。由 $f(0)=1$ 得 $f(x)=1+\\tfrac12\\ln\\!\\left(\\frac{1+e^{2x}}{2}\\right)$。",
+      "status": "todo"
+    },
+    {
+      "id": "p5",
+      "label": "综合 #5",
+      "tier": "exam_hold",
+      "sectionHint": "§4.1 · 定义区间与补点",
+      "source": "自拟练习",
+      "statement": "填空。$F$ 在 $\\mathbb R\\setminus\\{0\\}$ 上满足 $F'(x)=\\frac1{1+x^2}$，且 $F(-1)=0$。在这些条件下，$F(1)$ 的所有可能值组成的集合为 $\\underline{\\qquad}$。若再要求 $F$ 能在 $0$ 处补成连续函数，则 $F(1)=\\underline{\\qquad}$。",
+      "hint": "分别在 $0$ 的左右两侧写出原函数。",
+      "keySteps": "两空依次为 $\\mathbb R$、$\\pi/2$。左侧 $F(x)=\\arctan x+\\pi/4$，右侧 $F(x)=\\arctan x+C_+$。最初 $C_+$ 任意。能在零点补成连续函数时，左右极限相等，故 $C_+=\\pi/4$，于是 $F(1)=\\pi/2$。",
+      "status": "todo"
+    },
+    {
+      "id": "p6",
+      "label": "综合 #6",
+      "tier": "exam_hold",
+      "sectionHint": "§4.2、§4.3 · 复合函数与乘积",
+      "source": "改编自 同济《高等数学》第八版上册 《总习题四》第 4 题（13）",
+      "statement": "在 $x>0$ 上，求 $\\displaystyle\\int x\\cos(3\\ln x)\\,\\mathrm dx$。",
+      "hint": "先写出 $t=\\ln x$ 时的 $x\\,\\mathrm dx$。",
+      "keySteps": "令 $t=\\ln x$，则 $x\\,\\mathrm dx=e^{2t}\\,\\mathrm dt$。记 $I=\\int e^{2t}\\cos 3t\\,\\mathrm dt$、$J=\\int e^{2t}\\sin 3t\\,\\mathrm dt$。暂略常数，两次分部得 $I=\\tfrac12 e^{2t}\\cos 3t+\\tfrac32J$，$J=\\tfrac12 e^{2t}\\sin 3t-\\tfrac32 I$。消去 $J$ 并回代，得 $\\frac{x^2}{13}[2\\cos(3\\ln x)+3\\sin(3\\ln x)]+C$。",
+      "status": "todo"
+    },
+    {
+      "id": "p7",
+      "label": "综合 #7",
+      "tier": "exam_hold",
+      "sectionHint": "§4.2 · 根式的取值区间",
+      "source": "改编自 同济《高等数学》第八版上册 《总习题四》第 4 题（10）",
+      "statement": "在 $-3<x<3$ 上，求 $\\displaystyle\\int\\sqrt{\\frac{3-x}{3+x}}\\,\\mathrm dx$。",
+      "hint": "先判断 $3-x$ 和 $3+x$ 在题给区间的符号。",
+      "keySteps": "两因子均为正，故 $\\sqrt{(3-x)/(3+x)}=(3-x)/\\sqrt{9-x^2}$。分开积分，$3/\\sqrt{9-x^2}$ 给出 $3\\arcsin(x/3)$，$-x/\\sqrt{9-x^2}$ 给出 $\\sqrt{9-x^2}$。合得 $3\\arcsin(x/3)+\\sqrt{9-x^2}+C$。",
+      "status": "todo"
+    },
+    {
+      "id": "p8",
+      "label": "综合 #8",
+      "tier": "exam_hold",
+      "sectionHint": "§4.2–§4.4 · 指数式与根式",
+      "source": "改编自 同济《高等数学》第八版上册 《总习题四》第 4 题（19）",
+      "statement": "在 $x>\\ln 4$ 上，求 $\\displaystyle\\int\\frac{xe^x}{\\sqrt{e^x-4}}\\,\\mathrm dx$。",
+      "hint": "先写出 $\\sqrt{e^x-4}$ 的微分，与 $\\dfrac{e^x\\,\\mathrm dx}{\\sqrt{e^x-4}}$ 对照。",
+      "keySteps": "由 $\\frac{e^x\\,\\mathrm dx}{\\sqrt{e^x-4}}=2\\,\\mathrm d\\sqrt{e^x-4}$，先分部消去 $x$ 得 $2x\\sqrt{e^x-4}-2\\int\\sqrt{e^x-4}\\,\\mathrm dx$；再令 $t=\\sqrt{e^x-4}>0$（$e^x=t^2+4$，$\\mathrm dx=\\frac{2t}{t^2+4}\\,\\mathrm dt$），余项化为 $4\\int\\left(1-\\frac{4}{t^2+4}\\right)\\mathrm dt=4t-8\\arctan\\frac{t}{2}+C_1$，回代合并常数得 $2(x-2)\\sqrt{e^x-4}+8\\arctan\\!\\left(\\frac{\\sqrt{e^x-4}}{2}\\right)+C$。（亦可整体令 $t=\\sqrt{e^x-4}$ 反解 $x=\\ln(t^2+4)$ 再分部，结果相同。）",
+      "status": "todo"
+    }
+  ],
+  "pitfalls": [
+    {
+      "id": "pit1",
+      "title": "一个常数跨过断点",
+      "symptom": "把某一侧的初值套到另一侧，或漏写积分常数。",
+      "checkAction": "先圈出定义域的断点，每个区间各写一个常数，再用点值或衔接条件定值。",
+      "checked": false
+    },
+    {
+      "id": "pit2",
+      "title": "漏掉内层导数",
+      "symptom": "把复合点的导数值当成复合函数的导数，或在凑微分时丢掉系数。",
+      "checkAction": "单写一行完整的微分，逐项核对系数、负号和变量。",
+      "checked": false
+    },
+    {
+      "id": "pit3",
+      "title": "根号或对数丢符号",
+      "symptom": "去平方根时省掉绝对值，或让对数答案在原式有定义的一侧失效。",
+      "checkAction": "回代前标出所选支的正负，检查对数真数，并对照原式定义区间。",
+      "checked": false
+    },
+    {
+      "id": "pit4",
+      "title": "循环分部移项出错",
+      "symptom": "原积分再次出现时少乘一个系数，或把两次分部的负号写反。",
+      "checkAction": "从第一次起记为 I，写出两次等式，再合并所有含 I 的项。",
+      "checked": false
+    },
+    {
+      "id": "pit5",
+      "title": "分式少商或少一项",
+      "symptom": "同次分式漏掉常数商，重因式漏低次幂，不可约二次分母漏一次分子。",
+      "checkAction": "把拆出的各项通分，核对最高次项和完整分子。",
+      "checked": false
+    }
+  ]
+}

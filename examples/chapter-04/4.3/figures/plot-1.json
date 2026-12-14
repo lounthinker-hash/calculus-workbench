@@ -1,0 +1,128 @@
+{
+  "title": "分部积分的几何意义　d(uv) = u dv + v du",
+  "caption": "大矩形面积 u₂v₂ 减去左下角的小矩形面积 u₁v₁，余下的区域由两部分组成。沿曲线下方累加竖条得到 ∫v du，沿曲线左侧累加横条得到 ∫u dv。",
+  "domain": [
+    0,
+    3.3
+  ],
+  "range": [
+    0,
+    3.1
+  ],
+  "xLabel": "u",
+  "yLabel": "v",
+  "xTicks": [
+    {
+      "at": 0.8,
+      "label": "u₁"
+    },
+    {
+      "at": 2.6,
+      "label": "u₂"
+    }
+  ],
+  "yTicks": [
+    {
+      "at": 0.7,
+      "label": "v₁"
+    },
+    {
+      "at": 2.46,
+      "label": "v₂"
+    }
+  ],
+  "shades": [
+    {
+      "from": 0.8,
+      "to": 2.6,
+      "expr": "0.7 + 1.76*(x^2-0.64)/6.12",
+      "tone": "neutral",
+      "label": "∫ v du",
+      "labelAt": [
+        1.85,
+        0.65
+      ]
+    },
+    {
+      "from": 0.8,
+      "to": 2.6,
+      "expr": "2.46",
+      "lowerExpr": "0.7 + 1.76*(x^2-0.64)/6.12",
+      "tone": "pos",
+      "label": "∫ u dv",
+      "labelAt": [
+        1.35,
+        1.95
+      ]
+    },
+    {
+      "from": 0,
+      "to": 0.8,
+      "expr": "2.46",
+      "lowerExpr": "0.7",
+      "tone": "pos"
+    }
+  ],
+  "rects": [
+    {
+      "x0": 0,
+      "x1": 0.8,
+      "y0": 0,
+      "y1": 0.7,
+      "style": "dashed",
+      "tone": "neutral"
+    }
+  ],
+  "curves": [
+    {
+      "expr": "0.7 + 1.76*(x^2-0.64)/6.12",
+      "domain": [
+        0.8,
+        2.6
+      ],
+      "tone": "ink",
+      "width": 2.2
+    }
+  ],
+  "vLines": [
+    {
+      "x": 2.6,
+      "yFrom": 0,
+      "yTo": 2.46,
+      "style": "dashed"
+    }
+  ],
+  "hLines": [
+    {
+      "y": 2.46,
+      "xFrom": 0,
+      "xTo": 2.6,
+      "style": "dashed"
+    }
+  ],
+  "points": [
+    {
+      "x": 0.8,
+      "y": 0.7,
+      "tone": "ink",
+      "label": "(u₁, v₁)",
+      "pos": "br"
+    },
+    {
+      "x": 2.6,
+      "y": 2.46,
+      "tone": "ochre",
+      "label": "(u₂, v₂)",
+      "pos": "tr"
+    }
+  ],
+  "annotations": [
+    {
+      "x": 0.4,
+      "y": 0.3,
+      "text": "u₁v₁",
+      "tone": "muted"
+    }
+  ],
+  "height": 286
+}

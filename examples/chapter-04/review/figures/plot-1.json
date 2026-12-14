@@ -1,0 +1,94 @@
+{
+  "title": "一个周期内的净面积决定原函数能否保持周期",
+  "caption": "左图中 cos x 每周期的正负面积抵消。右图中 0.5 + cos x 每周期的净面积为 π，原函数在波动中逐周期增加 π。",
+  "panels": [
+    {
+      "subtitle": "F(x) = sin x",
+      "domain": [
+        0,
+        12.6
+      ],
+      "range": [
+        -1.5,
+        1.6
+      ],
+      "xTicks": [
+        {
+          "at": 6.283,
+          "label": "2π"
+        },
+        {
+          "at": 12.566,
+          "label": "4π"
+        }
+      ],
+      "curves": [
+        {
+          "expr": "sin(x)",
+          "tone": "ochre",
+          "width": 2.1
+        }
+      ]
+    },
+    {
+      "subtitle": "F(x) = 0.5x + sin x",
+      "domain": [
+        0,
+        12.6
+      ],
+      "range": [
+        -0.6,
+        7.2
+      ],
+      "xTicks": [
+        {
+          "at": 6.283,
+          "label": "2π"
+        },
+        {
+          "at": 12.566,
+          "label": "4π"
+        }
+      ],
+      "curves": [
+        {
+          "expr": "0.5*x",
+          "tone": "muted",
+          "style": "dashed",
+          "width": 1.3,
+          "label": "趋势 0.5x",
+          "labelAt": [
+            8.6,
+            3.4
+          ]
+        },
+        {
+          "expr": "0.5*x + sin(x)",
+          "tone": "ink",
+          "width": 2.1
+        }
+      ],
+      "points": [
+        {
+          "x": 0,
+          "y": 0,
+          "tone": "ochre"
+        },
+        {
+          "x": 6.283,
+          "y": 3.1416,
+          "tone": "ochre",
+          "label": "+π",
+          "pos": "tl"
+        },
+        {
+          "x": 12.566,
+          "y": 6.283,
+          "tone": "ochre",
+          "label": "+2π",
+          "pos": "tl"
+        }
+      ]
+    }
+  ]
+}
