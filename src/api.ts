@@ -24,6 +24,7 @@ import type {
   VisualProblem,
 } from './types';
 import type { BlueprintPreview } from './utils/blueprintDocument';
+import { staticDemoApi } from './staticDemoApi';
 
 export type JobStartResult =
   | { started: true; job: ActiveJob }
@@ -51,7 +52,7 @@ async function jsonReq<T>(url: string, init?: RequestInit): Promise<T> {
   return data as T;
 }
 
-export const api = {
+const httpApi = {
   getAuthSession: async (): Promise<AuthSessionResponse> => {
     const res = await fetch('/api/auth/session', { credentials: 'same-origin' });
     if (res.status === 404) {
@@ -237,6 +238,8 @@ export const api = {
     jsonReq<{ ok: boolean }>(`/api/run/${encodeURIComponent(runId)}/cancel`, { method: 'POST' }),
 };
 
+export const api = import.meta.env.MODE === 'pages' ? staticDemoApi : httpApi;
+
 /** No engine output for this long is treated as a stall instead of spinning forever. */
 export const STREAM_IDLE_MS = 5 * 60 * 1000;
 
@@ -254,6 +257,9 @@ export async function streamSsePost(
   signal?: AbortSignal,
   idleMs = STREAM_IDLE_MS
 ): Promise<void> {
+  if (import.meta.env.MODE === 'pages') {
+    throw new Error('在线静态试用版不包含在线 AI 辅导，请下载源码在本地运行 npm run demo。');
+  }
   const res = await fetch(url, {
     method: 'POST',
     credentials: 'same-origin',
